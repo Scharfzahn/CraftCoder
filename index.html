@@ -1,0 +1,1216 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#58b83f">
+<title>ModLern – Minecraft-Mods programmieren lernen</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2358b83f'/%3E%3Crect x='12' y='14' width='12' height='12' fill='%231c3a14'/%3E%3Crect x='40' y='14' width='12' height='12' fill='%231c3a14'/%3E%3Crect x='24' y='26' width='16' height='10' fill='%231c3a14'/%3E%3Crect x='18' y='34' width='10' height='16' fill='%231c3a14'/%3E%3Crect x='36' y='34' width='10' height='16' fill='%231c3a14'/%3E%3C/svg%3E">
+<style>
+:root{--g:#58b83f;--gd:#3d8a2a;--gl:#e3f5da;--gold:#ffc800;--goldd:#d29a00;--blue:#1cb0f6;--blued:#1383b8;--red:#ff4b4b;--redd:#c93a3a;
+--bg:#fff;--bg2:#eef2ec;--card:#fff;--ink:#3b3b3b;--mut:#7a817a;--line:#e3e7e0;--code:#f4f6f1;--shadow:rgba(0,0,0,.15);
+--tw:#d6336c;--ts:#2f9e44;--tc:#868e96;--ta:#e8590c;--tt:#1c7ed6;--tn:#7048e8;--tf:#0c8599;--tk:#1971c2;--tco:#9c36b5}
+[data-theme=dark]{--bg:#121c20;--bg2:#0c1417;--card:#1d2c32;--ink:#e9f0f1;--mut:#93a4a9;--line:#2c4048;--code:#0e1619;--gl:#1c3a1a;--shadow:rgba(0,0,0,.6);
+--tw:#ff7eb3;--ts:#7fe08f;--tc:#7d8a90;--ta:#ffa05c;--tt:#74c0fc;--tn:#b197fc;--tf:#66d9e8;--tk:#74c0fc;--tco:#e599f7}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg2)}
+body{font-family:"Nunito","Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;font-weight:700;color:var(--ink);-webkit-font-smoothing:antialiased;user-select:none;-webkit-user-select:none}
+button{font-family:inherit;color:inherit}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--code);border:1px solid var(--line);border-radius:6px;padding:1px 5px;font-size:.88em;user-select:text}
+#app{position:relative;max-width:480px;height:100vh;height:100dvh;margin:0 auto;display:flex;flex-direction:column;background:var(--bg);overflow:hidden;box-shadow:0 0 40px var(--shadow)}
+h1,h2,h3,p{margin:0}
+/* Leiste */
+.top{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-bottom:2px solid var(--line);background:var(--bg);z-index:5;flex:none}
+.pill{display:flex;align-items:center;gap:5px;font-weight:900;font-size:16px;padding:6px 8px;border-radius:12px;cursor:pointer;background:none;border:0;min-height:40px}
+.pill:active{background:var(--bg2)}
+.pill .ic{font-size:21px;line-height:1;display:inline-block;transition:transform .3s}
+.pill.fl{color:#ff9600}.pill.gm{color:var(--blue)}.pill.ht{color:var(--red)}.pill.xp{color:var(--goldd)}
+.pill.cold{color:var(--mut)}.pill.cold .ic{filter:grayscale(1);opacity:.6}
+.pill .t{font-size:11px;font-weight:800;color:var(--mut);margin-left:-1px}
+main{flex:1;overflow-y:auto;overflow-x:hidden;position:relative;-webkit-overflow-scrolling:touch}
+.nav{display:flex;border-top:2px solid var(--line);background:var(--bg);flex:none;padding:6px 8px calc(6px + env(safe-area-inset-bottom));gap:6px}
+.nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;border:2px solid transparent;border-radius:14px;background:none;cursor:pointer;font-size:11px;font-weight:900;color:var(--mut);letter-spacing:.4px;text-transform:uppercase}
+.nav button .ni{font-size:25px;line-height:1.1;transition:transform .25s}
+.nav button.on{background:var(--gl);border-color:var(--g);color:var(--gd)}
+[data-theme=dark] .nav button.on{color:#9ae37f}
+.nav button.on .ni{transform:scale(1.15) rotate(-6deg)}
+/* Buttons 3D */
+.btn{display:block;width:100%;border:0;border-radius:16px;padding:15px 18px;font-size:16px;font-weight:900;letter-spacing:.8px;text-transform:uppercase;cursor:pointer;color:#fff;background:var(--g);box-shadow:0 5px 0 var(--gd);transition:transform .08s,box-shadow .08s,filter .15s;position:relative;top:0}
+.btn:hover{filter:brightness(1.05)}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--gd)}
+.btn.blue{background:var(--blue);box-shadow:0 5px 0 var(--blued)}.btn.blue:active{box-shadow:0 1px 0 var(--blued)}
+.btn.red{background:var(--red);box-shadow:0 5px 0 var(--redd)}.btn.red:active{box-shadow:0 1px 0 var(--redd)}
+.btn.gold{background:var(--gold);color:#6b4b00;box-shadow:0 5px 0 var(--goldd)}.btn.gold:active{box-shadow:0 1px 0 var(--goldd)}
+.btn.ghost{background:var(--card);color:var(--blue);border:2px solid var(--line);box-shadow:0 4px 0 var(--line);padding:13px 16px}
+.btn.ghost:active{box-shadow:0 0 0 var(--line);transform:translateY(4px)}
+.btn[disabled]{background:var(--line);color:var(--mut);box-shadow:0 5px 0 rgba(0,0,0,.08);cursor:not-allowed;filter:none}
+.btn[disabled]:active{transform:none}
+.btn.sm{padding:10px 14px;font-size:13px;width:auto;display:inline-block}
+.gap{height:12px}
+/* Lernpfad */
+.dgoal{margin:12px 14px 0;padding:10px 14px;border:2px solid var(--line);border-bottom-width:4px;border-radius:18px;display:flex;align-items:center;gap:12px;background:var(--card);cursor:pointer}
+.dgoal .tx{flex:1;font-size:14px}.dgoal .tx b{display:block;font-size:16px}
+.dgoal .tx span{color:var(--mut);font-weight:700}
+.chap{margin:18px 14px 30px;padding:14px 16px;border-radius:18px;color:#fff;background:var(--cc);box-shadow:0 5px 0 var(--cd);display:flex;align-items:center;gap:12px}
+.chap .ct{flex:1}.chap small{display:block;font-size:12px;letter-spacing:1px;text-transform:uppercase;opacity:.85;font-weight:900}
+.chap h2{font-size:19px;font-weight:900;line-height:1.2}.chap p{font-size:13px;opacity:.92;margin-top:2px}
+.chap .crown{font-size:30px}
+.lrow{display:flex;justify-content:center;height:112px;position:relative}
+.nwrap{position:relative;margin-top:16px;width:80px;height:80px;display:flex;justify-content:center}
+.node{width:80px;height:80px;border-radius:50%;border:0;font-size:34px;cursor:pointer;background:var(--nc);box-shadow:0 8px 0 var(--nd);color:#fff;transition:transform .08s,box-shadow .08s;position:relative;display:flex;align-items:center;justify-content:center}
+.node:active{transform:translateY(6px);box-shadow:0 2px 0 var(--nd)}
+.node.lock{--nc:#c7cbc5;--nd:#a7ada5;color:#fff;font-size:28px}
+[data-theme=dark] .node.lock{--nc:#3a4b52;--nd:#2a373d}
+.node.done{--nc:var(--gold);--nd:var(--goldd)}
+.node.cur{animation:pulse 1.8s ease-in-out infinite}
+.node.cur::before{content:"";position:absolute;inset:-9px;border-radius:50%;border:5px solid var(--nc);opacity:.35;animation:ring 1.8s ease-out infinite}
+.node .chk{position:absolute;right:-2px;top:-2px;background:#fff;color:#c98e00;border-radius:50%;width:26px;height:26px;font-size:16px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.stars{position:absolute;left:50%;bottom:-24px;transform:translateX(-50%);font-size:13px;letter-spacing:1px;white-space:nowrap;filter:drop-shadow(0 1px 0 rgba(0,0,0,.15))}
+.starb{position:absolute;top:-38px;left:50%;transform:translateX(-50%);background:var(--card);color:var(--g);border:2px solid var(--line);border-radius:12px;padding:5px 11px;font-size:14px;font-weight:900;letter-spacing:1px;white-space:nowrap;animation:bob 1.2s ease-in-out infinite;z-index:2}
+.starb::after{content:"";position:absolute;left:50%;bottom:-8px;width:12px;height:12px;background:var(--card);border-right:2px solid var(--line);border-bottom:2px solid var(--line);transform:translateX(-50%) rotate(45deg)}
+.mascot{position:absolute;top:2px;cursor:pointer;width:96px;z-index:1}
+.mascot .say{position:absolute;bottom:92px;width:136px;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:8px 10px;font-size:12.5px;line-height:1.35;font-weight:800;animation:pop .35s}
+.mascot.l .say{left:-12px}.mascot.r .say{right:-12px}
+.mascot .say::after{content:"";position:absolute;bottom:-8px;left:34px;width:12px;height:12px;background:var(--card);border-right:2px solid var(--line);border-bottom:2px solid var(--line);transform:rotate(45deg)}
+.modi{display:block;margin:0 auto;animation:hop 2.6s ease-in-out infinite;transform-origin:50% 100%}
+.endspace{height:90px}
+/* Sheets */
+#layer{position:absolute;inset:0;pointer-events:none;z-index:20}
+#layer>*{pointer-events:auto}
+.scrim{position:absolute;inset:0;background:rgba(0,0,0,.5);z-index:40;animation:fade .2s}
+.sheet{position:absolute;left:0;right:0;bottom:0;max-height:90%;overflow:auto;background:var(--card);border-radius:26px 26px 0 0;padding:22px 20px calc(24px + env(safe-area-inset-bottom));z-index:41;animation:up .3s cubic-bezier(.2,.9,.3,1.08)}
+.sheet h2{font-size:22px;font-weight:900;margin-bottom:4px}
+.sheet .sub{color:var(--mut);font-size:14px;margin-bottom:14px;line-height:1.4}
+.modal{position:absolute;left:24px;right:24px;top:50%;transform:translateY(-50%);background:var(--card);border-radius:22px;padding:22px;z-index:61;animation:pop .25s;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.4)}
+.modal h2{font-size:21px;font-weight:900;margin-bottom:6px}.modal p{color:var(--mut);margin-bottom:16px;line-height:1.4;font-size:15px}
+.modal .row{display:flex;flex-direction:column;gap:12px}
+.scrim.hi{z-index:60}
+.toast{position:absolute;top:12px;left:12px;right:12px;z-index:90;background:var(--card);border:2px solid var(--gold);border-radius:16px;padding:12px 14px;display:flex;gap:12px;align-items:center;box-shadow:0 6px 0 rgba(0,0,0,.1),0 8px 24px var(--shadow);animation:drop .45s cubic-bezier(.2,.9,.3,1.2);font-size:14px}
+.toast .ti{font-size:30px}.toast b{display:block;font-size:15px}
+.row2{display:flex;gap:10px;align-items:center}
+.shopi{display:flex;align-items:center;gap:12px;padding:12px;border:2px solid var(--line);border-bottom-width:4px;border-radius:16px;margin-bottom:10px}
+.shopi .si{font-size:34px}.shopi .st{flex:1;font-size:15px}.shopi .st small{display:block;color:var(--mut);font-weight:700;font-size:12.5px}
+.shopi .btn{width:auto;padding:10px 14px;font-size:14px}
+/* Lektion */
+.ov{position:absolute;inset:0;background:var(--bg);z-index:30;display:flex;flex-direction:column;animation:fade .2s}
+.lhead{display:flex;align-items:center;gap:12px;padding:14px 14px 8px;flex:none}
+.xbtn{border:0;background:none;font-size:26px;color:var(--mut);cursor:pointer;width:36px;height:36px;border-radius:10px;font-weight:900;line-height:1}
+.xbtn:active{background:var(--bg2)}
+.pbar{flex:1;height:16px;border-radius:99px;background:var(--line);overflow:hidden}
+.pbar i{display:block;height:100%;width:0;background:var(--g);border-radius:99px;transition:width .45s cubic-bezier(.3,.9,.3,1);position:relative}
+.pbar i::after{content:"";position:absolute;left:8px;right:8px;top:4px;height:4px;border-radius:9px;background:rgba(255,255,255,.35)}
+.lh{font-weight:900;color:var(--red);font-size:18px;min-width:44px;text-align:right}
+.lh.hit{animation:shake .4s}
+.lbody{flex:1;overflow-y:auto;padding:8px 18px 230px}
+.tag{display:inline-block;font-size:11.5px;letter-spacing:1px;text-transform:uppercase;font-weight:900;padding:4px 10px;border-radius:99px;background:var(--gl);color:var(--gd);margin-bottom:10px}
+[data-theme=dark] .tag{color:#9ae37f}
+.qt{font-size:21px;font-weight:900;line-height:1.3;margin-bottom:16px;user-select:text}
+.chkn{background:rgba(255,200,0,.18);border:2px solid var(--gold);border-radius:14px;padding:9px 12px;font-size:13px;margin-bottom:14px;line-height:1.35}
+.lfoot{position:absolute;left:0;right:0;bottom:0;padding:14px 18px calc(18px + env(safe-area-inset-bottom));border-top:2px solid var(--line);background:var(--bg);z-index:2}
+.combo{position:absolute;right:16px;top:70px;background:linear-gradient(#ffb020,#ff8a00);color:#fff;font-weight:900;padding:5px 12px;border-radius:99px;font-size:14px;box-shadow:0 3px 0 #c96a00;z-index:3;animation:pop .35s}
+.fb{position:absolute;left:0;right:0;bottom:0;padding:18px 18px calc(20px + env(safe-area-inset-bottom));transform:translateY(110%);transition:transform .32s cubic-bezier(.2,.9,.3,1.05);z-index:6}
+.fb.show{transform:none}
+.fb.ok{background:#d7ffb8;color:#3e8c00}.fb.bad{background:#ffdfe0;color:#d32f2f}
+[data-theme=dark] .fb.ok{background:#1b3a14;color:#9ae37f}[data-theme=dark] .fb.bad{background:#3e1c1f;color:#ff8f8f}
+.fb .h{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:900;margin-bottom:6px}
+.fb .h .bi{width:34px;height:34px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;flex:none}
+[data-theme=dark] .fb .h .bi{background:rgba(255,255,255,.12)}
+.fb .cmb{font-size:12px;background:#ff9600;color:#fff;border-radius:99px;padding:3px 9px;margin-left:auto;letter-spacing:.5px}
+.fb .sol{font-size:14.5px;line-height:1.45;margin-bottom:12px;max-height:34vh;overflow:auto;user-select:text}
+.fb .sol b.s{display:block;font-size:13px;margin-bottom:2px}
+.fb .sol .why{margin-top:6px}
+.fb .btn{margin-top:2px}
+.fb.ok .btn{background:#58b83f;box-shadow:0 5px 0 #3d8a2a}.fb.bad .btn{background:var(--red);box-shadow:0 5px 0 var(--redd)}
+.fb .code.mini{margin:4px 0 6px;background:rgba(255,255,255,.55);color:#333;font-size:12px;padding:8px 10px}
+[data-theme=dark] .fb .code.mini{background:rgba(0,0,0,.35);color:#ddd}
+/* Aufgaben */
+.opt{display:block;width:100%;text-align:left;padding:16px;border:2px solid var(--line);border-bottom-width:5px;border-radius:16px;background:var(--card);color:var(--ink);font-size:16px;font-weight:800;cursor:pointer;margin-bottom:12px;transition:transform .08s,border-color .15s,background .15s;line-height:1.35}
+.opt:active{transform:translateY(2px);border-bottom-width:3px;margin-bottom:14px}
+.opt.sel{border-color:var(--blue);background:rgba(28,176,246,.12);color:var(--blue)}
+.opt.ok{border-color:var(--g);background:var(--gl);color:var(--gd)}
+.opt.bad{border-color:var(--red);background:rgba(255,75,75,.12);color:var(--red)}
+.lock .opt,.lock .chip,.lock .bline,.lock .oline,.lock .blank,.lock .mc,.lock .step{pointer-events:none}
+.code{background:var(--code);border:2px solid var(--line);border-radius:14px;padding:12px 14px;font:13.5px/1.65 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink);margin:0 0 14px;user-select:text;font-weight:600}
+.code.plain{font-family:inherit;font-size:16px;font-weight:800}
+.tw{color:var(--tw);font-weight:800}.ts{color:var(--ts)}.tc{color:var(--tc);font-style:italic}.ta{color:var(--ta)}.tt{color:var(--tt)}.tn{color:var(--tn)}.tf{color:var(--tf)}.tk{color:var(--tk)}.tco{color:var(--tco)}
+.blank{display:inline-block;min-width:62px;height:28px;vertical-align:middle;border:0;border-bottom:3px solid var(--mut);background:rgba(120,130,120,.14);border-radius:8px 8px 4px 4px;font:inherit;font-weight:800;color:var(--ink);padding:0 8px;margin:0 2px;cursor:pointer;transition:all .15s}
+.blank.full{background:var(--card);border:2px solid var(--line);border-bottom-width:4px;color:var(--blue)}
+.blank.ok{border-color:var(--g);background:var(--gl);color:var(--gd)}.blank.bad{border-color:var(--red);background:rgba(255,75,75,.14);color:var(--red)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;padding:14px 0;border-top:2px dashed var(--line);margin-top:6px}
+.chip{border:2px solid var(--line);border-bottom-width:4px;border-radius:12px;background:var(--card);padding:9px 14px;font:800 15px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;cursor:pointer;transition:transform .08s,opacity .15s;color:var(--ink)}
+.chip:active{transform:translateY(2px);border-bottom-width:2px}
+.chip.used{opacity:.25;pointer-events:none;border-style:dashed}
+.lbl{font-size:12px;text-transform:uppercase;letter-spacing:1px;color:var(--mut);margin:6px 0 8px;font-weight:900}
+.ozone{min-height:60px;border:2px dashed var(--line);border-radius:14px;padding:8px;display:flex;flex-direction:column;gap:8px;margin-bottom:12px;position:relative}
+.ozone:empty::before{content:"Tippe unten die Zeilen an – in der richtigen Reihenfolge";color:var(--mut);font-size:13px;text-align:center;padding:14px 4px;font-weight:700}
+.obank{display:flex;flex-direction:column;gap:8px}
+.oline{display:flex;align-items:center;gap:8px;border:2px solid var(--line);border-bottom-width:4px;border-radius:12px;background:var(--card);padding:9px 10px;cursor:pointer;font:600 12.5px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;text-align:left;width:100%;color:var(--ink);transition:transform .1s,background .15s}
+.oline:active{transform:translateY(2px)}
+.oline .otxt{flex:1;white-space:pre-wrap;overflow-wrap:anywhere;text-align:left}
+.oline .num{width:22px;height:22px;border-radius:50%;background:var(--blue);color:#fff;font-size:12px;display:flex;align-items:center;justify-content:center;flex:none;font-family:inherit}
+.oline .grip{font-size:22px;color:var(--mut);padding:0 4px;touch-action:none;cursor:grab;line-height:1}
+.oline.drag{box-shadow:0 8px 20px var(--shadow);z-index:5;position:relative;transition:none;opacity:.95}
+.oline.ok{border-color:var(--g);background:var(--gl)}.oline.bad{border-color:var(--red);background:rgba(255,75,75,.12)}
+.bugbox{display:flex;flex-direction:column;gap:6px}
+.bline{display:flex;gap:10px;align-items:flex-start;text-align:left;border:2px solid transparent;border-radius:10px;background:var(--code);padding:8px 10px;cursor:pointer;font:600 13px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;width:100%;color:var(--ink);transition:all .12s;min-height:38px}
+.bline .ln{color:var(--mut);width:18px;flex:none;text-align:right}.bline .otxt{white-space:pre-wrap;overflow-wrap:anywhere;flex:1}
+.bline:active{transform:scale(.99)}
+.bline.sel{border-color:var(--blue);background:rgba(28,176,246,.14)}
+.bline.ok{border-color:var(--g);background:var(--gl)}.bline.bad{border-color:var(--red);background:rgba(255,75,75,.14)}
+.mcols{display:flex;gap:10px}.mcol{flex:1;display:flex;flex-direction:column;gap:10px}
+.mc{border:2px solid var(--line);border-bottom-width:4px;border-radius:14px;background:var(--card);padding:11px 9px;font-size:13.5px;font-weight:800;cursor:pointer;min-height:64px;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.3;color:var(--ink);transition:transform .08s,border-color .15s,background .15s}
+.mc:active{transform:translateY(2px)}
+.mc.sel{border-color:var(--blue);background:rgba(28,176,246,.13);color:var(--blue)}
+.mc.done{pointer-events:none}
+.mc.p0{border-color:#58b83f;background:rgba(88,184,63,.15)}.mc.p1{border-color:#1cb0f6;background:rgba(28,176,246,.15)}.mc.p2{border-color:#ff9600;background:rgba(255,150,0,.15)}.mc.p3{border-color:#a560e8;background:rgba(165,96,232,.15)}.mc.p4{border-color:#ff4b8b;background:rgba(255,75,139,.15)}
+.mc.wrong{animation:shake .4s;border-color:var(--red);background:rgba(255,75,75,.15)}
+.stmt{font-size:20px;line-height:1.4;padding:18px;border:2px solid var(--line);border-radius:18px;background:var(--code);margin-bottom:18px;font-weight:800;user-select:text}
+.tfrow{display:flex;gap:12px}.tfrow .opt{text-align:center;font-size:18px;padding:22px 10px;margin:0;font-weight:900}
+.tin{width:100%;border:2px solid var(--line);border-bottom-width:4px;border-radius:14px;padding:15px 14px;font:700 17px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--card);color:var(--ink);outline:none;user-select:text}
+.tin:focus{border-color:var(--blue)}.tin.ok{border-color:var(--g);background:var(--gl)}.tin.bad{border-color:var(--red);background:rgba(255,75,75,.1)}
+.hint{margin-top:12px;font-size:13.5px;color:var(--mut);line-height:1.4}
+.itask{border:2px solid var(--line);border-radius:18px;padding:14px;margin-bottom:14px;background:var(--card)}
+.ihead{font-weight:900;font-size:13px;letter-spacing:.8px;text-transform:uppercase;color:#fe5d9f;margin-bottom:10px}
+.step{display:flex;gap:12px;align-items:flex-start;padding:10px 6px;cursor:pointer;border-radius:12px;font-size:15px;line-height:1.4;width:100%;text-align:left;border:0;background:none;color:var(--ink);font-weight:700}
+.step:active{background:var(--bg2)}
+.step .bx{width:26px;height:26px;border-radius:8px;border:3px solid var(--line);flex:none;display:flex;align-items:center;justify-content:center;color:transparent;font-size:16px;transition:all .15s;margin-top:-1px}
+.step.on .bx{background:var(--g);border-color:var(--g);color:#fff;transform:scale(1.08)}
+.step.on span:last-child{color:var(--mut);text-decoration:line-through}
+/* Ergebnis */
+.res{flex:1;overflow-y:auto;padding:24px 18px 110px;text-align:center}
+.res h1{font-size:28px;font-weight:900;color:var(--gold);margin:10px 0 4px}
+.res .sub{color:var(--mut);font-size:15px;margin-bottom:18px}
+.stats{display:flex;gap:10px;margin-bottom:18px}
+.stat{flex:1;border:2px solid;border-radius:16px;overflow:hidden;background:var(--card)}
+.stat .sl{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#fff;padding:5px 0;font-weight:900}
+.stat .sv{font-size:23px;font-weight:900;padding:14px 4px}
+.rbox{border:2px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px;background:var(--card)}
+.rbox.fire{border-color:#ff9600;background:linear-gradient(rgba(255,150,0,.1),rgba(255,150,0,.04))}
+.rbox .big{font-size:46px;line-height:1;animation:flame 1.2s ease-in-out infinite;display:inline-block}
+.rbox .num{font-size:34px;font-weight:900;color:#ff9600}
+.wk{display:flex;justify-content:space-between;margin-top:12px}
+.wk div{flex:1;font-size:11px;color:var(--mut);font-weight:900}
+.wk i{display:block;width:26px;height:26px;margin:4px auto 0;border-radius:50%;background:var(--line);line-height:26px;font-style:normal;color:#fff;font-size:14px}
+.wk i.on{background:#ff9600}.wk i.today{outline:3px solid rgba(255,150,0,.35)}
+#conf{position:absolute;inset:0;z-index:80;pointer-events:none}
+.rfoot{position:absolute;left:0;right:0;bottom:0;padding:14px 18px calc(18px + env(safe-area-inset-bottom));background:var(--bg);border-top:2px solid var(--line)}
+.center{display:flex;flex-direction:column;align-items:center;text-align:center;padding:30px 24px;flex:1;justify-content:center;gap:10px}
+.center h1{font-size:26px;font-weight:900}.center p{color:var(--mut);line-height:1.45;font-size:15.5px}
+/* Rangliste, Profil */
+.pad{padding:16px}
+.ph{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.ph h1{font-size:23px;font-weight:900;line-height:1.1}.ph p{color:var(--mut);font-size:13.5px;font-weight:700}
+.tier{width:56px;height:56px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:30px;box-shadow:0 4px 0 rgba(0,0,0,.18)}
+.lrank{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:16px;margin-bottom:6px;border:2px solid transparent}
+.lrank.me{background:var(--gl);border-color:var(--g)}
+.lrank .rk{width:26px;text-align:center;font-weight:900;color:var(--mut)}
+.lrank .av{width:42px;height:42px;flex:none}
+.lrank .nm{flex:1;font-size:16px;font-weight:800}.lrank .xv{font-weight:900;color:var(--mut)}
+.lrank .zn{font-size:13px;width:16px}
+.zline{display:flex;align-items:center;gap:8px;color:var(--mut);font-size:12px;font-weight:900;letter-spacing:.6px;text-transform:uppercase;margin:12px 0 8px}
+.zline::before,.zline::after{content:"";flex:1;height:2px;background:var(--line)}
+.zline.up{color:var(--g)}.zline.dn{color:var(--red)}
+.card{border:2px solid var(--line);border-bottom-width:4px;border-radius:18px;padding:16px;background:var(--card);margin-bottom:14px}
+.card h3{font-size:17px;font-weight:900;margin-bottom:8px}
+.pstart{text-align:center;padding:14px 0 18px}
+.avbig{width:120px;height:120px;margin:0 auto 6px;cursor:pointer}
+.pname{font-size:25px;font-weight:900}.pmeta{color:var(--mut);font-size:14px}
+.sgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.sbox{border:2px solid var(--line);border-bottom-width:4px;border-radius:16px;padding:10px 12px;display:flex;gap:10px;align-items:center;background:var(--card)}
+.sbox .si{font-size:26px}.sbox b{display:block;font-size:19px;font-weight:900}.sbox span{font-size:12px;color:var(--mut);font-weight:800}
+.badges{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.bdg{text-align:center;font-size:10.5px;font-weight:800;line-height:1.2;color:var(--mut);cursor:pointer;background:none;border:0;padding:0}
+.bdg .bi{width:100%;aspect-ratio:1;border-radius:18px;background:var(--bg2);display:flex;align-items:center;justify-content:center;font-size:30px;margin-bottom:5px;filter:grayscale(1);opacity:.45;border:2px solid var(--line)}
+.bdg.on .bi{filter:none;opacity:1;background:linear-gradient(#fff4c4,#ffe27a);border-color:var(--gold);box-shadow:0 4px 0 var(--goldd)}
+.bdg.on{color:var(--ink)}
+.skins{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.skin{border:2px solid var(--line);border-bottom-width:5px;border-radius:18px;padding:10px 4px 8px;background:var(--card);cursor:pointer;text-align:center;font-size:13px;font-weight:900}
+.skin.on{border-color:var(--g);background:var(--gl)}.skin:active{transform:translateY(2px)}
+.skin svg{width:64px;height:64px}
+.seg{display:flex;gap:8px}.seg button{flex:1;padding:10px 4px;border:2px solid var(--line);border-bottom-width:4px;border-radius:14px;background:var(--card);font-weight:900;font-size:15px;cursor:pointer}
+.seg button.on{border-color:var(--blue);background:rgba(28,176,246,.12);color:var(--blue)}
+.setrow{display:flex;align-items:center;justify-content:space-between;padding:13px 2px;border-bottom:2px solid var(--line);font-size:16px}
+.setrow:last-child{border:0}
+.sw{width:54px;height:32px;border-radius:99px;background:var(--line);border:0;position:relative;cursor:pointer;transition:background .2s;flex:none}
+.sw::after{content:"";position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 2px 3px rgba(0,0,0,.25)}
+.sw.on{background:var(--g)}.sw.on::after{transform:translateX(22px)}
+.ninput{width:100%;border:2px solid var(--line);border-bottom-width:4px;border-radius:14px;padding:13px;font:800 17px inherit;background:var(--card);color:var(--ink);outline:none;font-family:inherit;user-select:text}
+.ninput:focus{border-color:var(--blue)}
+.qrow{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:2px solid var(--line)}
+.qrow:last-child{border:0}.qrow .qi{font-size:28px}.qrow .qt2{flex:1;font-size:15px}
+.qbar{height:14px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:6px;position:relative}
+.qbar i{display:block;height:100%;background:var(--gold);border-radius:99px;transition:width .5s}
+.qbar span{position:absolute;inset:0;text-align:center;font-size:10px;line-height:14px;color:#6b4b00;font-weight:900}
+.onb{position:absolute;inset:0;background:var(--bg);z-index:70;display:flex;flex-direction:column;padding:20px 20px calc(20px + env(safe-area-inset-bottom));animation:fade .3s}
+.onb .dots{display:flex;gap:6px;justify-content:center;margin-bottom:6px}
+.onb .dots i{width:26px;height:8px;border-radius:9px;background:var(--line);transition:all .3s}.onb .dots i.on{background:var(--g);width:38px}
+.onb .mid{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center}
+.onb h1{font-size:26px;font-weight:900;line-height:1.2}.onb p{color:var(--mut);font-size:16px;line-height:1.45}
+.bubble{position:relative;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px 18px;font-size:17px;line-height:1.4;max-width:300px}
+.bubble::after{content:"";position:absolute;bottom:-9px;left:50%;width:14px;height:14px;background:var(--card);border-right:2px solid var(--line);border-bottom:2px solid var(--line);transform:translateX(-50%) rotate(45deg)}
+.gopt{width:100%;display:flex;align-items:center;gap:14px;border:2px solid var(--line);border-bottom-width:5px;border-radius:16px;padding:14px 16px;background:var(--card);cursor:pointer;text-align:left;font-size:16px;font-weight:900;margin-bottom:10px}
+.gopt small{display:block;color:var(--mut);font-weight:700;font-size:13px}.gopt.sel{border-color:var(--blue);background:rgba(28,176,246,.12)}
+.gopt .gx{margin-left:auto;color:var(--blue);font-size:15px}
+.gopt:active{transform:translateY(2px)}
+.empty{text-align:center;padding:30px 20px;color:var(--mut);line-height:1.45}
+.link{background:none;border:0;color:var(--blue);font-weight:900;letter-spacing:.8px;text-transform:uppercase;font-size:14px;padding:12px;cursor:pointer;width:100%}
+.pop{animation:pop .4s}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+@keyframes ring{0%{transform:scale(.9);opacity:.5}100%{transform:scale(1.3);opacity:0}}
+@keyframes bob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,-6px)}}
+@keyframes hop{0%,70%,100%{transform:translateY(0)}80%{transform:translateY(-8px)}90%{transform:translateY(0)}}
+@keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.06)}100%{transform:scale(1);opacity:1}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes up{from{transform:translateY(100%)}to{transform:none}}
+@keyframes drop{from{transform:translateY(-120%)}to{transform:none}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+@keyframes flame{0%,100%{transform:scale(1) rotate(-3deg)}50%{transform:scale(1.12) rotate(3deg)}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div id="app">
+  <header class="top" id="top"></header>
+  <main id="main"></main>
+  <nav class="nav" id="nav"></nav>
+  <div id="layer"></div>
+</div>
+<script>
+'use strict';
+/* =====================================================================
+   LEKTIONEN – hier kannst du leicht neue Kapitel/Lektionen/Aufgaben ergänzen.
+   Aufgabentypen (t):
+     mc     {q, opts[], a:Index, code?}              Multiple Choice
+     fill   {q, code (mit ___ als Lücke), chips[], a[]}   Lückentext
+     order  {q, lines[] (richtige Reihenfolge)}      Zeilen sortieren
+     bug    {q, code[] (Zeilen), a:Zeilenindex}      Fehler finden
+     match  {q, pairs[[Begriff, Erklärung],…]}       Zuordnen
+     tf     {q, s:Aussage, a:true|false}             Wahr/Falsch
+     type   {q, a[] (akzeptierte Antworten)}         Eintippen
+     task   {q, steps[], cq, re[] (RegExp), exp}     Praxisaufgabe in IntelliJ
+   Überall: why = Erklärung. chk:true = "Bitte in der Fabric-Doku prüfen".
+   ===================================================================== */
+const COURSE=[
+/* ---------------------------------------------------------------- 1 */
+{id:'c1',title:'Grundlagen',sub:'JDK, Gradle, Loom, Loader & Mappings',c:'#58b83f',d:'#3d8a2a',lessons:[
+ {id:'c1l1',title:'Das Werkzeug-Set',icon:'🧰',desc:'Welche Bausteine brauchst du für einen Fabric-Mod und wie greifen sie ineinander?',tasks:[
+  {t:'mc',q:'Wofür brauchst du das JDK?',opts:['Zum Kompilieren und Ausführen von Java-Code','Zum Zeichnen von Texturen','Zum Hosten eines Minecraft-Servers','Zum Installieren von Minecraft'],a:0,why:'Das JDK (Java Development Kit) enthält den Compiler `javac` und die Laufzeitumgebung. Ohne JDK wird aus deinem Java-Code nie ein lauffähiger Mod.'},
+  {t:'match',q:'Ordne die Werkzeuge ihrer Aufgabe zu',pairs:[['JDK','Compiler und Laufzeit für Java'],['Gradle','Build-Werkzeug, das dein Projekt baut'],['Fabric Loader','Lädt Mods beim Spielstart ins Spiel'],['Fabric API','Bibliothek mit Events und Hilfen für Mods']],why:'JDK = Java kompilieren, Gradle = Projekt bauen, Loader = Mods beim Start laden, Fabric API = fertige Hooks (z. B. Events), damit du nicht alles selbst in Minecraft einklinken musst.'},
+  {t:'tf',q:'Wahr oder falsch?',s:'Ein Mod ist ein ganz normales Java-Projekt, das mit Gradle gebaut wird.',a:true,why:'Genau wie bei deinen Plugins: Java-Code + Build-Tool. Der Unterschied liegt darin, WO der Code läuft und welche Abhängigkeiten du einbindest.'},
+  {t:'fill',q:'Minecraft 26.4 läuft auf Java 25. Setze die passende Version ein',code:`java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(___)
+    }
+}`,chips:['25','17','8','11'],a:['25'],chk:true,why:'Die Java-Version muss zur Minecraft-Version passen. Die genaue Schreibweise im Build-Skript kann sich je nach Loom-Version unterscheiden – schau in dein generiertes Template.'},
+  {t:'order',q:'Wie entsteht aus deinem Code ein Mod? Bring die Schritte in Reihenfolge',lines:['Code in IntelliJ schreiben','./gradlew build ausführen','Gradle kompiliert und packt eine .jar','Die .jar in den mods-Ordner legen'],why:'Schreiben → bauen → .jar entsteht (in build/libs) → in den mods-Ordner. Beim Testen ersetzt `runClient` die letzten Schritte.'},
+  {t:'mc',q:'Du kennst Plugins (Paper/Spigot). Was ist bei Fabric-Mods grundlegend anders?',opts:['Mods laufen im Spiel selbst (Client und/oder Server) und können es tief verändern','Mods sind nur Konfigurationsdateien','Mods brauchen keinen Java-Code','Mods laufen immer nur auf einem Webserver'],a:0,why:'Ein Plugin nutzt die API, die der Server anbietet. Ein Mod hängt direkt im Spiel und kann Neues hinzufügen (Items, Blöcke, Regeln) – dafür musst du Versionen und Client/Server genauer beachten.'},
+  {t:'type',q:'Mit welchem Befehl baust du dein Projekt unter Linux/macOS über den Gradle-Wrapper?',a:['./gradlew build','gradlew build'],ph:'./gradlew …',hint:'Windows nutzt `gradlew.bat build`, der Rest ist gleich.',why:'Der Wrapper `gradlew` lädt automatisch die richtige Gradle-Version. Deshalb muss niemand Gradle von Hand installieren.'},
+  {t:'tf',q:'Wahr oder falsch?',s:'Der Fabric Loader ersetzt Minecraft komplett durch eine eigene Version.',a:false,why:'Der Loader startet das normale Minecraft und „hängt“ Mods beim Start ein. Minecraft selbst bleibt unverändert.'}
+ ]},
+ {id:'c1l2',title:'Loom & Mappings',icon:'🗺️',desc:'Was Loom macht und warum Namen im Minecraft-Code früher unleserlich waren.',tasks:[
+  {t:'mc',q:'Was ist Fabric Loom?',opts:['Ein Gradle-Plugin, das Minecraft ins Projekt holt und Start-Aufgaben wie runClient bereitstellt','Ein Texturen-Editor','Eine Minecraft-Version','Ein Server-Hoster'],a:0,why:'Loom ist das Bindeglied zwischen Gradle und Minecraft: Es lädt das Spiel, bindet Abhängigkeiten ein und erzeugt Run-Konfigurationen.'},
+  {t:'tf',q:'Wahr oder falsch?',s:'Ab Minecraft 26.1 wird das Spiel unobfuskiert ausgeliefert.',a:true,why:'Mojang liefert seit 26.1 den Code mit lesbaren Namen aus. Ein Übersetzungsschritt (Remapping) ist dafür nicht mehr nötig.'},
+  {t:'mc',q:'Was waren „Mappings“ früher?',opts:['Übersetzungstabellen von unleserlichen Namen (a, b, c …) zu lesbaren Namen','Karten der Minecraft-Welt','Tastenbelegungen','Texturpakete'],a:0,why:'Früher war der Code obfuskiert (verschleiert). Mappings machten daraus Namen wie `Item` oder `onInitialize`. Dadurch kann man den Code überhaupt lesen und gegen ihn programmieren.'},
+  {t:'fill',q:'Setze die Begriffe ein',plain:true,code:`Früher: Minecraft-Code war ___ und brauchte Mappings.
+Seit 26.1: Der Code ist ___ – echte Namen sind direkt im Spiel.`,chips:['obfuskiert','unobfuskiert','kompiliert','verschlüsselt'],a:['obfuskiert','unobfuskiert'],why:'Obfuskiert = absichtlich unleserlich gemacht. Unobfuskiert = lesbar. Für dich heißt das: weniger Setup, einfachere Fehlersuche.'},
+  {t:'match',q:'Ordne die Begriffe zu',pairs:[['Obfuskiert','Namen wie a, b, c – absichtlich unleserlich'],['Mapping','Tabelle: unleserlicher Name → lesbarer Name'],['Remapping','Umbenennen von Code anhand eines Mappings'],['Unobfuskiert','Lesbare Namen direkt im ausgelieferten Spiel']],why:'Mappings gehörten lange zum Alltag von Mod-Entwicklern. Seit 26.1 fällt dieser Teil weg, aber ältere Tutorials erwähnen ihn noch oft.'},
+  {t:'bug',q:'Minecraft 26.4 braucht Java 25. Welche Zeile passt nicht?',code:['java {','    toolchain {','        languageVersion = JavaLanguageVersion.of(17)','    }','}'],a:2,chk:true,why:'Hier steht Java 17, benötigt wird 25. Passt die Version nicht, meldet Gradle Fehler oder der Mod startet nicht. Die genaue Syntax prüfst du am besten in deinem Template.'},
+  {t:'type',q:'Wie nennt man Code, dessen Namen absichtlich unleserlich gemacht wurden?',a:['obfuskiert','obfuscated','verschleiert','obfuskation','obfuscation'],ph:'Ein Wort …',hint:'Das englische Wort lautet obfuscated.',why:'Obfuskation verkleinert Code und macht ihn schwerer lesbar. Minecraft tat das bis 25.x.'},
+  {t:'tf',q:'Wahr oder falsch?',s:'Ist der Code unobfuskiert, brauchst du keine Mappings mehr, um lesbare Namen zu sehen.',a:true,why:'Genau – die Namen stehen schon im Spiel. Das ist der Hauptgrund, warum 26.x einfacher einzurichten ist.'}
+ ]},
+ {id:'c1l3',title:'Versionen passen zusammen',icon:'🧩',desc:'Warum Minecraft, Java, Loader, Loom und Fabric API zusammenpassen müssen.',tasks:[
+  {t:'mc',q:'Warum läuft ein Mod für 1.20 meist nicht in 26.4?',opts:['Der interne Minecraft-Code ändert sich: Klassen und Methoden werden umbenannt, verschoben oder entfernt','Weil 1.20 kein Java kennt','Weil Mods ein Ablaufdatum haben','Weil der Loader nur alte Mods mag'],a:0,why:'Dein Mod ruft Minecraft-Code direkt auf. Ändert sich dieser Code, findet der alte Mod seine Methoden nicht mehr. Deshalb baust du Mods immer für eine bestimmte Minecraft-Version.'},
+  {t:'order',q:'In welcher Reihenfolge legst du die Versionen fest?',lines:['Minecraft-Version wählen','Passende Java-Version prüfen','Loader- und Loom-Version dazu wählen','Passende Fabric-API-Version eintragen'],why:'Alles hängt an der Minecraft-Version: Sie bestimmt die Java-Version, die Loom-/Loader-Version und die Fabric-API-Version.'},
+  {t:'tf',q:'Wahr oder falsch?',s:'Die Fabric-API-Version muss zur Minecraft-Version passen.',a:true,why:'Die Fabric API greift tief in Minecraft ein und wird je Spielversion neu veröffentlicht.'},
+  {t:'mc',q:'Wo bekommst du verlässlich zusammenpassende Versionen?',opts:['Im Fabric-Template-Generator und in der Fabric-Doku','Aus einem Video von 2021','Du rätst und probierst alle Zahlen','Aus der Minecraft-Option „Videoeinstellungen“'],a:0,why:'Das Template trägt bereits zusammenpassende Versionen ein. Neuere Zahlen findest du in der offiziellen Doku.'},
+  {t:'type',q:'In welcher Datei stehen die Versionsnummern zentral?',a:['gradle.properties'],ph:'Dateiname …',hint:'Sie liegt direkt im Projektordner.',why:'`gradle.properties` ist die zentrale Stelle für Versionen. `build.gradle` liest die Werte von dort – so änderst du eine Nummer nur an einer Stelle.'},
+  {t:'match',q:'Was bedeutet welcher Schlüssel?',pairs:[['minecraft_version','Version des Spiels'],['loader_version','Version des Fabric Loaders'],['mod_version','Version deines eigenen Mods'],['maven_group','Paket-Präfix, z. B. com.example']],why:'Diese Schlüssel kommen aus dem Fabric-Template. Der Name der Fabric-API-Version kann je nach Template-Version etwas abweichen.'},
+  {t:'mc',q:'Was passiert, wenn der Loader einen Mod mit falscher Minecraft-Version lädt?',opts:['Er meldet beim Start eine unerfüllte Abhängigkeit – oder der Mod stürzt ab','Er repariert den Mod automatisch','Nichts, Mods sind immer kompatibel','Minecraft wird gelöscht'],a:0,why:'In `fabric.mod.json` steht unter `depends`, welche Versionen der Mod braucht. Der Loader prüft das vor dem Laden.'},
+  {t:'task',q:'Prüfe deine Versionen in IntelliJ',steps:['Öffne dein Fabric-Projekt in IntelliJ','Öffne die Datei gradle.properties','Suche die Zeile minecraft_version'],cq:'Welche Minecraft-Version steht bei dir bei minecraft_version?',re:['^26\\.\\d+(\\.\\d+)?$'],ph:'z. B. 26.4',exp:'26.4',why:'So kontrollierst du in jedem neuen Projekt als Erstes, für welche Spielversion es gebaut wird.'}
+ ]}
+]},
+/* ---------------------------------------------------------------- 2 */
+{id:'c2',title:'Projektstruktur',sub:'Dateien, Ordner, Client & Common',c:'#1cb0f6',d:'#1383b8',lessons:[
+ {id:'c2l1',title:'Die Konfig-Dateien',icon:'📄',desc:'gradle.properties, build.gradle, settings.gradle und fabric.mod.json im Überblick.',tasks:[
+  {t:'match',q:'Welche Datei macht was?',pairs:[['gradle.properties','Versionsnummern und Einstellungen'],['build.gradle','Build-Skript: Plugins und Abhängigkeiten'],['settings.gradle','Projektname und Plugin-Quellen'],['fabric.mod.json','Steckbrief deines Mods für den Loader']],why:'Die ersten drei gehören Gradle (Bauzeit). `fabric.mod.json` liest der Fabric Loader beim Spielstart.'},
+  {t:'mc',q:'Wo trägst du eine neue Bibliothek als Abhängigkeit ein?',opts:['build.gradle im Block dependencies','fabric.mod.json im Block name','In der Datei options.txt','Im Ordner assets'],a:0,why:'`build.gradle` beschreibt, was dein Projekt zum Bauen braucht. Der `dependencies`-Block listet die Bibliotheken.'},
+  {t:'fill',q:'Fülle die gradle.properties',code:`minecraft_version=___
+mod_version=___
+maven_group=___`,chips:['26.4','1.0.0','com.example','true'],a:['26.4','1.0.0','com.example'],why:'Properties sind einfache Zeilen `schlüssel=wert`. Die Werte nutzt `build.gradle` über `project.…`, und `fabric.mod.json` bekommt sie per Platzhalter.'},
+  {t:'tf',q:'Wahr oder falsch?',s:'Die Datei build.gradle wird vom Fabric Loader beim Spielstart gelesen.',a:false,why:'`build.gradle` liest nur Gradle beim Bauen. Der Loader liest `fabric.mod.json`, die in der fertigen .jar steckt.'},
+  {t:'order',q:'Übliche Reihenfolge der Blöcke in build.gradle',lines:['plugins { /* Loom und Java */ }','repositories { /* Wo suchen? */ }','dependencies { /* Was brauche ich? */ }','tasks { /* Wie wird gebaut? */ }'],why:'Zuerst die Plugins, dann die Fundorte (repositories), dann die Abhängigkeiten, dann Feinschliff für Tasks.'},
+  {t:'mc',q:'Du willst deinen Mod auf Version 1.1.0 anheben. Was änderst du?',opts:['mod_version in gradle.properties','Den Ordnernamen','minecraft_version','Nichts, das macht Minecraft'],a:0,why:'Die Mod-Version steht zentral in `gradle.properties` und fließt von dort in die .jar und in `fabric.mod.json`.'},
+  {t:'type',q:'Wie heißt die Datei, die deinen Mod beschreibt (id, name, entrypoints)?',a:['fabric.mod.json'],ph:'Dateiname …',hint:'Sie liegt in src/main/resources.',why:'Ohne `fabric.mod.json` erkennt der Loader die .jar nicht als Mod.'},
+  {t:'bug',q:'Welche Zeile in der gradle.properties ist falsch?',code:['minecraft_version=26.4','mod version=1.0.0','maven_group=com.example'],a:1,why:'Ein Leerzeichen im Schlüssel: Java-Properties lesen `mod` als Schlüssel und `version=1.0.0` als Wert. Nimm Unterstriche: `mod_version`.'}
+ ]},
+ {id:'c2l2',title:'Ordner: src/main & Co.',icon:'📁',desc:'Wo liegt Java-Code, wo liegen Texturen, Rezepte und Übersetzungen?',tasks:[
+  {t:'mc',q:'Wo liegt dein Java-Code?',opts:['src/main/java','src/main/resources/assets','build/libs','gradle/wrapper'],a:0,why:'Alles Java liegt unter `src/main/java`. Das Paket (z. B. `com/example/modid`) wird als Ordnerstruktur abgebildet.'},
+  {t:'match',q:'Welcher Ordner enthält was?',pairs:[['src/main/java','Dein Java-Code'],['src/main/resources','fabric.mod.json, Assets und Daten'],['assets/<modid>','Texturen, Modelle, Übersetzungen'],['data/<modid>','Rezepte, Loot-Tables, Tags']],why:'Faustregel: `assets` = wie etwas AUSSIEHT (Client). `data` = wie etwas FUNKTIONIERT (Spielregeln, Server).'},
+  {t:'tf',q:'Wahr oder falsch?',s:'Texturen gehören in den Ordner data/<modid>/.',a:false,why:'Texturen sind Aussehen und liegen unter `assets/<modid>/textures/`. Der Ordner `data` ist für Rezepte, Loot-Tables & Co.'},
+  {t:'mc',q:'Warum gibt es den Unterordner assets/<modid>/ statt direkt assets/?',opts:['Namensraum: So kollidieren die Dateien verschiedener Mods nicht','Nur aus Optik','Weil Windows das so will','Damit der Mod schneller lädt'],a:0,why:'Wenn zwei Mods eine `ruby.png` haben, unterscheidet nur die Mod-ID davor sie. Dasselbe Prinzip nutzen später die Identifier (`modid:ruby`).'},
+  {t:'fill',q:'Wo liegt die Item-Textur?',code:`src/main/resources/___/modid/textures/item/ruby.png`,chips:['assets','data','java','lang'],a:['assets'],why:'Bilder gehören zu `assets`. Der Pfad danach (`textures/item/`) ist von Minecraft vorgegeben.'},
+  {t:'order',q:'Pfad zur englischen Übersetzungsdatei – baue ihn von oben nach unten',lines:['src/main/resources','assets/modid','lang','en_us.json'],why:'Sprachdateien liegen in `assets/<modid>/lang/`. Der Dateiname ist der Sprachcode, z. B. `en_us.json` oder `de_de.json`.'},
+  {t:'bug',q:'Eine Datei liegt am falschen Ort. Welche?',code:['src/main/java/com/example/modid/ModidMod.java','src/main/resources/fabric.mod.json','src/main/resources/data/modid/textures/item/ruby.png','src/main/resources/assets/modid/lang/en_us.json'],a:2,why:'Die Textur liegt unter `data` statt `assets`. Minecraft sucht Texturen nur unter `assets/modid/textures/…`.'},
+  {t:'task',q:'Erkunde die Ordner in IntelliJ',steps:['Projekt-Ansicht öffnen (Alt+1)','src/main/resources aufklappen','Die Ordner assets und data suchen'],cq:'Wie heißt bei dir der Ordner direkt unter assets (deine Mod-ID)?',re:['^[a-z0-9_\\-]{2,}$'],ph:'z. B. modid',exp:'deine Mod-ID, z. B. modid',why:'Genau dieser Name taucht später überall wieder auf: im Identifier, in Dateinamen und in Übersetzungsschlüsseln.'}
+ ]},
+ {id:'c2l3',title:'Client & Common',icon:'🖥️',desc:'Warum manche Klassen nur im Client existieren und was das für deinen Code heißt.',tasks:[
+  {t:'mc',q:'Was läuft, wenn du im Einzelspieler eine Welt öffnest?',opts:['Der Client und ein integrierter Server','Nur der Client','Nur ein Server ohne Grafik','Nichts, die Welt liegt im Browser'],a:0,why:'Auch im Einzelspieler gibt es einen Server (Spiellogik) und einen Client (Anzeige, Eingabe). Deshalb gilt die Trennung auch dort.'},
+  {t:'mc',q:'Was gehört NUR in den Client-Code?',opts:['Tastenbelegungen und Rendering','Item-Registrierung','Rezepte','Block-Eigenschaften wie Härte'],a:0,why:'Alles, was nur anzeigt oder Eingaben liest, ist Client. Spielregeln, Items und Blöcke müssen auf dem Server existieren.'},
+  {t:'tf',q:'Wahr oder falsch?',s:'Die Registrierung von Items gehört nur in den Client-Code.',a:false,why:'Items und Blöcke müssen auch auf dem Server bekannt sein. Sie werden im gemeinsamen (Common-)Code registriert.'},
+  {t:'match',q:'Ordne die Begriffe zu',pairs:[['ModInitializer','Gemeinsamer Einstieg für Client und Server'],['ClientModInitializer','Einstieg nur für den Client'],['"environment": "client"','Mod wird nur im Client geladen'],['"environment": "*"','Mod läuft überall']],why:'`environment` steuert, wo der Loader den Mod lädt. Für Items und Blöcke nimmst du `*`, für reine Client-Mods `client`.'},
+  {t:'fill',q:'Fülle die fabric.mod.json',code:`"environment": "___",
+"entrypoints": {
+  "main": ["com.example.ModidMod"],
+  "___": ["com.example.ModidClient"]
+}`,chips:['*','client','server','both'],a:['*','client'],why:'`main` läuft überall, `client` nur im Client. Der Schlüssel muss genau `client` heißen, sonst findet der Loader den Einstieg nicht.'},
+  {t:'mc',q:'Ein dedizierter Server stürzt ab, weil dein gemeinsamer Code eine Rendering-Klasse aufruft. Warum?',opts:['Der Server enthält diese Client-Klassen nicht','Der Server ist zu langsam','Rendering ist verboten','Java kann keine Klassen laden'],a:0,why:'Auf dem Server gibt es keine Grafik. Ruft gemeinsamer Code eine Client-Klasse auf, fehlt sie dort: `NoClassDefFoundError`.'},
+  {t:'type',q:'Wie heißt der Schlüssel für den Client-Einstieg in "entrypoints"? (ein Wort)',a:['client'],ph:'Ein Wort …',hint:'Er steht neben "main".',why:'Der Loader kennt die Einstiege `main`, `client` und `server`.'},
+  {t:'order',q:'Was passiert beim Start? Bringe die Schritte in Reihenfolge',lines:['Loader liest fabric.mod.json','Loader prüft die Abhängigkeiten (depends)','main-Einstieg: onInitialize() läuft','client-Einstieg: onInitializeClient() läuft'],why:'Erst Steckbrief lesen, Abhängigkeiten prüfen, dann deinen Code starten – erst der gemeinsame, danach der Client-Einstieg.'}
+ ]}
+]},
+/* ---------------------------------------------------------------- 3 */
+{id:'c3',title:'Einstiegspunkt',sub:'ModInitializer, Logger & Syntax',c:'#a560e8',d:'#7a3cb8',lessons:[
+ {id:'c3l1',title:'ModInitializer',icon:'🚪',desc:'Die Klasse, mit der dein Mod startet.',tasks:[
+  {t:'mc',q:'Welches Interface implementiert die Hauptklasse deines Mods?',opts:['ModInitializer','Runnable','Block','PluginInitializer'],a:0,why:'`ModInitializer` aus `net.fabricmc.api` ist der Einstieg. Der Loader erzeugt deine Klasse und ruft `onInitialize()` auf.'},
+  {t:'fill',q:'Vervollständige die Hauptklasse',code:`public class ModidMod ___ ModInitializer {
+    @Override
+    public ___ onInitialize() {
+        // Hier startet dein Mod
+    }
+}`,chips:['implements','extends','void','int'],a:['implements','void'],why:'Ein Interface wird mit `implements` erfüllt. `void` heißt: Die Methode gibt nichts zurück.'},
+  {t:'tf',q:'Wahr oder falsch?',s:'onInitialize() wird vom Loader aufgerufen – du rufst die Methode nie selbst auf.',a:true,why:'Der Loader steuert den Start. Du schreibst nur den Inhalt der Methode.'},
+  {t:'bug',q:'Welche Zeile ist falsch?',code:['package com.example.modid;','import net.fabricmc.api.ModInitializer;','public class ModidMod extends ModInitializer {','    public void onInitialize() { }','}'],a:2,why:'`ModInitializer` ist ein Interface – man nutzt `implements`. `extends` gilt für Klassen.'},
+  {t:'match',q:'Ordne die Java-Begriffe zu',pairs:[['@Override','Methode überschreibt eine Vorgabe'],['implements','Klasse erfüllt den Vertrag eines Interfaces'],['void','Methode gibt nichts zurück'],['import','Klasse aus anderem Paket bekannt machen']],why:'Diese vier Wörter siehst du in fast jeder Mod-Klasse. Wenn du sie verstehst, verstehst du die meisten Beispiele.'},
+  {t:'mc',q:'Was gehört in onInitialize()?',opts:['Registrierungen (Items, Blöcke) und Event-Listener','Das Zeichnen jedes Frames','Texturen laden','Eine Endlosschleife'],a:0,why:'Die Methode läuft einmal beim Start. Du meldest dort an, was dein Mod beitragen soll. Die Spiellogik passiert später über Events.'},
+  {t:'type',q:'Vervollständige den Import: import net.fabricmc.api.______;',a:['ModInitializer'],ph:'Klassenname …',hint:'Das Interface für den Start deines Mods.',why:'IntelliJ ergänzt Importe mit Alt+Enter. Wichtig ist, dass du erkennst, aus welchem Paket etwas stammt.'},
+  {t:'order',q:'Bringe die Klasse in die richtige Reihenfolge',lines:['package com.example.modid;','import net.fabricmc.api.ModInitializer;','public class ModidMod implements ModInitializer {','    @Override','    public void onInitialize() {','    }','}'],why:'Reihenfolge in jeder Java-Datei: `package`, dann `import`s, dann die Klasse mit Methoden.'}
+ ]},
+ {id:'c3l2',title:'Logger & Strings',icon:'📜',desc:'Ausgaben ins Log schreiben und Text in Java sauber schreiben.',tasks:[
+  {t:'mc',q:'Warum LOGGER statt System.out.println?',opts:['Der Logger zeigt Zeit, Level und Mod-Namen und lässt sich filtern','println ist verboten','Der Logger ist schneller beim Zeichnen','Es gibt keinen Unterschied'],a:0,why:'Im Spiel-Log siehst du so sofort, welcher Mod etwas ausgibt und wie wichtig es ist (INFO, WARN, ERROR).'},
+  {t:'fill',q:'Vervollständige den Logger',code:`public static final ___ LOGGER = LoggerFactory.getLogger(MOD_ID);
+LOGGER.___("Hallo Welt!");`,chips:['Logger','String','info','print'],a:['Logger','info'],why:'Der Logger hat Methoden pro Level: `info`, `warn`, `error`. Der Typ heißt `Logger` (aus SLF4J).'},
+  {t:'bug',q:'Welche Zeile ist falsch?',code:['public static final String MOD_ID = "modid";','public void onInitialize() {','    LOGGER.info(Hallo Welt!);','}'],a:2,why:'Text (String) braucht Anführungszeichen: `LOGGER.info("Hallo Welt!");`'},
+  {t:'tf',q:'Wahr oder falsch?',s:"Strings schreibt man in Java in einfachen Anführungszeichen: 'Text'.",a:false,why:'Strings stehen in doppelten Anführungszeichen "Text". Einfache (\'a\') sind für ein einzelnes Zeichen (`char`).'},
+  {t:'match',q:'Ordne die Datentypen zu',pairs:[['String','Text in Anführungszeichen'],['char','Einzelnes Zeichen'],['int','Ganze Zahl'],['boolean','true oder false']],why:'Du kennst sie aus der Plugin-Entwicklung – in Mods sind sie identisch.'},
+  {t:'mc',q:'Was schreibt LOGGER.info("Moin {}", name) ins Log?',opts:['Moin und den Wert der Variable name','Immer genau „Moin {}“','Einen Fehler','Nichts'],a:0,why:'`{}` ist ein Platzhalter im SLF4J-Logger und wird durch das nächste Argument ersetzt.'},
+  {t:'type',q:'Wie heißt die übliche Konstante für die eindeutige Kennung deines Mods? (Großbuchstaben mit Unterstrich)',a:['MOD_ID','mod_id'],ph:'KONSTANTE …',hint:'Sie steht in der Hauptklasse.',why:'`MOD_ID` wird überall wiederverwendet, damit Namen nicht an mehreren Stellen abweichen.'},
+  {t:'order',q:'Bringe die Hauptklasse mit Logger in Reihenfolge',lines:['public class ModidMod implements ModInitializer {','    public static final String MOD_ID = "modid";','    public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);','    @Override','    public void onInitialize() {','        LOGGER.info("Hallo von ModLern!");','    }','}'],why:'Erst Konstanten (`MOD_ID`, dann `LOGGER`, der `MOD_ID` benutzt), danach die Methoden.'}
+ ]},
+ {id:'c3l3',title:'; { } ( ) – die Syntax',icon:'🔧',desc:'Kleine Zeichen, große Wirkung: Compiler-Fehler lesen und beheben.',tasks:[
+  {t:'bug',q:'Hier fehlt etwas. Welche Zeile?',code:['public void onInitialize() {','    LOGGER.info("Start")','    LOGGER.info("Fertig");','}'],a:1,why:'Jede Anweisung endet mit `;`. Der Compiler meldet den Fehler oft erst in der Zeile danach.'},
+  {t:'mc',q:'Der Compiler meldet „reached end of file while parsing“. Was fehlt meistens?',opts:['Eine schließende geschweifte Klammer }','Ein Import','Eine Textur','Ein Semikolon in der Konfigdatei'],a:0,why:'Zu jedem `{` gehört ein `}`. IntelliJ zeigt dir mit Klick auf eine Klammer, welche dazugehört.'},
+  {t:'fill',q:'Setze die fehlenden Zeichen ein',code:`public void onInitialize() ___
+    LOGGER.info("Start")___
+___`,chips:['{',';','}',')'],a:['{',';','}'],why:'`{` öffnet den Methodenblock, `;` beendet die Anweisung, `}` schließt den Block.'},
+  {t:'tf',q:'Wahr oder falsch?',s:'Nach der schließenden Klammer } einer Methode braucht man ein Semikolon.',a:false,why:'Blöcke enden mit `}` ohne Semikolon. Nur Anweisungen enden mit `;`.'},
+  {t:'match',q:'Ordne die Zeichen zu',pairs:[[';','Beendet eine Anweisung'],['{ }','Block (Klasse, Methode, Schleife)'],['( )','Parameter oder Aufruf'],['" "','Anfang und Ende eines Strings']],why:'Mit diesen vier Zeichen baust du fast jede Zeile Java.'},
+  {t:'mc',q:'Mit welcher Tastenkombination formatierst du in IntelliJ den Code (Windows/Linux)?',opts:['Strg+Alt+L','Strg+Z','Alt+F4','Strg+Q'],a:0,why:'Auf dem Mac ist es `Cmd+Option+L`. Sauber eingerückter Code verrät fehlende Klammern sofort.'},
+  {t:'type',q:'Welches Zeichen beendet in Java eine Anweisung?',a:[';','Semikolon','strichpunkt'],ph:'Das Zeichen …',hint:'Ein Punkt über einem Komma.',why:'Ohne Semikolon weiß der Compiler nicht, wo eine Anweisung endet.'},
+  {t:'task',q:'Einen Fehler absichtlich provozieren',steps:['Öffne deine Hauptklasse','Schreibe LOGGER.info("Hallo") absichtlich OHNE Semikolon','Fahre mit der Maus über die rote Markierung','Setze das Semikolon wieder ein'],cq:'Was steht in der Fehlermeldung? (Stichwort)',re:['(;|semikolon|expected|erwartet)'],ph:'Stichwort …',exp:"';' expected",why:'Fehlermeldungen von IntelliJ erklären dir meist genau, was fehlt. Mit Alt+Enter bekommst du Reparatur-Vorschläge.'}
+ ]}
+]},
+/* ---------------------------------------------------------------- 4 */
+{id:'c4',title:'Items',sub:'Registries, Identifier, Textur & Übersetzung',c:'#ff9600',d:'#c97100',lessons:[
+ {id:'c4l1',title:'Registries & Identifier',icon:'🏷️',desc:'Wie Minecraft alle Items und Blöcke unter eindeutigen Namen kennt.',tasks:[
+  {t:'mc',q:'Was ist eine Registry?',opts:['Ein Verzeichnis, in dem Minecraft alle Items, Blöcke usw. unter eindeutigen Namen kennt','Ein Windows-Registry-Eintrag','Eine Konfigurationsdatei','Ein Texturpaket'],a:0,why:'Alles, was Minecraft kennen soll, muss in eine Registry eingetragen werden: Items, Blöcke, Entitäten, Sounds … Dein Mod „meldet“ seine Dinge dort an.'},
+  {t:'match',q:'Ordne zu',pairs:[['Registry','Verzeichnis aller Items/Blöcke'],['Identifier','Eindeutiger Name namespace:path'],['Namespace','Meist die Mod-ID, z. B. modid'],['Path','Name des Objekts, z. B. ruby']],why:'`modid:ruby` besteht aus Namespace `modid` und Pfad `ruby`. Vanilla-Dinge nutzen den Namespace `minecraft`.'},
+  {t:'tf',q:'Wahr oder falsch?',s:'Ein Identifier darf Großbuchstaben und Leerzeichen enthalten.',a:false,why:'Erlaubt sind nur Kleinbuchstaben, Ziffern, `_`, `-`, `.` und `/`. Daher schreibt man `ruby_sword`, nicht `Ruby Sword`.'},
+  {t:'fill',q:'Der Diamant heißt minecraft:diamond. Setze ein',plain:true,code:`Namespace: ___
+Pfad: ___`,chips:['minecraft','diamond','Item','ruby'],a:['minecraft','diamond'],why:'Vor dem Doppelpunkt steht der Namespace, danach der Pfad.'},
+  {t:'mc',q:'Welcher Identifier ist gültig?',opts:['modid:ruby_sword','ModId:Ruby Sword','modid:Ruby','modid ruby'],a:0,why:'Nur Kleinbuchstaben und Unterstrich, ein Doppelpunkt, kein Leerzeichen.'},
+  {t:'bug',q:'Ein Identifier ist ungültig. Welcher?',code:['minecraft:stone','modid:ruby','modid:Ruby_Sword','modid:ruby_pickaxe'],a:2,why:'`Ruby_Sword` hat Großbuchstaben. Richtig wäre `ruby_sword`.'},
+  {t:'type',q:'Wie heißt der Namespace aller Vanilla-Inhalte?',a:['minecraft'],ph:'Ein Wort …',hint:'Es ist der Name des Spiels.',why:'`minecraft:stone`, `minecraft:diamond` … Wenn du deine eigene Mod-ID als Namespace nutzt, kollidierst du nie mit Vanilla.'},
+  {t:'mc',q:'Wie erzeugst du in 26.4 einen Identifier für deinen Mod?',opts:['Identifier.fromNamespaceAndPath(MOD_ID, "ruby")','new Identifier(MOD_ID, "ruby")','Identifier.create("ruby")','Name.of(MOD_ID, "ruby")'],a:0,chk:true,why:'Das ist der Aufbau, den ich für die aktuellen Mojang-Namen kenne. Die genaue Methode und der Klassenname haben sich zuletzt mehrfach geändert, deshalb unbedingt in der Doku bzw. per Autovervollständigung prüfen.'}
+ ]},
+ {id:'c4l2',title:'Dein erstes Item',icon:'💎',desc:'Ein Item im Code anlegen und beim Spiel anmelden.',tasks:[
+  {t:'mc',q:'Warum sind Item-Konstanten meist public static final?',opts:['Es gibt sie nur einmal, global erreichbar und unveränderbar','Weil Java das erzwingt','Damit sie unsichtbar sind','Damit sie schneller zeichnen'],a:0,why:'`static` = gehört zur Klasse (einmal vorhanden), `final` = Wert wird nie ersetzt. So erreichst du `ModItems.RUBY` von überall.'},
+  {t:'fill',q:'Vervollständige die Registrierung',code:`return Registry.___(BuiltInRegistries.ITEM, key, item);`,chips:['register','add','put','create'],a:['register'],chk:true,why:'Die Idee ist sicher: `Registry.register(Registry, Name, Objekt)`. Die genauen Klassennamen (z. B. `BuiltInRegistries`) bitte in der Doku gegenprüfen.'},
+  {t:'order',q:'Bringe die Hilfsmethode zum Registrieren in Reihenfolge',lines:['private static Item register(String name) {','    Identifier id = Identifier.fromNamespaceAndPath(MOD_ID, name);','    ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, id);','    Item item = new Item(new Item.Properties().setId(key));','    return Registry.register(BuiltInRegistries.ITEM, key, item);','}'],chk:true,why:'Name bauen → Schlüssel bauen → Item mit Schlüssel erzeugen → registrieren. Die Klassen- und Methodennamen unbedingt in der Fabric-Doku prüfen; ich bin bei den Details für 26.4 nicht sicher.'},
+  {t:'tf',q:'Wahr oder falsch?',s:'Items müssen beim Start (in onInitialize oder einer von dort aufgerufenen Methode) registriert werden, nicht erst später im Spiel.',a:true,why:'Nach dem Start werden die Registries „eingefroren“. Spätere Registrierungen werden abgelehnt.'},
+  {t:'mc',q:'Warum rufst du ModItems.init() in onInitialize() auf, obwohl die Methode leer ist?',opts:['Der Aufruf lädt die Klasse – dadurch werden die static-Felder erzeugt und registriert','Die Methode zeichnet Items','Sonst startet Gradle nicht','Das ist ein Tippfehler im Tutorial'],a:0,why:'Statische Felder werden erst beim Laden der Klasse initialisiert. Ohne Aufruf bliebe `ModItems` ungeladen und nichts würde registriert. Das Muster gilt für alle deine Registries.'},
+  {t:'bug',q:'Welche Zeile enthält den Fehler?',code:['public class ModItems {','    public static final Item RUBY = register("Ruby");','    public static void init() { }','}'],a:1,why:'Der Pfad `Ruby` hat einen Großbuchstaben. Das führt beim Start zu einem Fehler wegen eines ungültigen Identifiers: `register("ruby")`.'},
+  {t:'type',q:'Wie rufst du die Init-Methode der Klasse ModItems auf? (Klasse.Methode())',a:['ModItems.init()'],ph:'Klasse.methode()',hint:'Das Semikolon darfst du weglassen.',why:'Genau so steht es in `onInitialize()`.'},
+  {t:'task',q:'Dein erstes Item im Spiel',steps:['Klasse ModItems anlegen (Rechtsklick → New → Java Class)','Konstante RUBY mit register("ruby") hinzufügen','ModItems.init() in onInitialize() aufrufen','Minecraft per runClient starten und eine Welt öffnen','Im Chat /give @s modid:ruby eingeben (mit deiner Mod-ID)'],cq:'Wie heißt das Item im Inventar, solange die Übersetzung fehlt?',re:['item\\.[a-z0-9_]+\\.[a-z0-9_]+'],ph:'z. B. item.modid.ruby',exp:'item.modid.ruby (der Übersetzungsschlüssel)',why:'Fehlt die Übersetzung, zeigt Minecraft den Schlüssel selbst an. Genau das lösen wir in der nächsten Lektion.'}
+ ]},
+ {id:'c4l3',title:'Textur, Modell, Übersetzung',icon:'🎨',desc:'Damit dein Item auch gut aussieht und einen Namen hat.',tasks:[
+  {t:'match',q:'Welche Datei hat welche Aufgabe?',pairs:[['textures/item/ruby.png','Das Bild des Items'],['models/item/ruby.json','Form des Modells und Zuordnung der Textur'],['items/ruby.json','Verknüpft das Item mit seinem Modell'],['lang/en_us.json','Anzeigename des Items']],why:'Item → Item-Definition → Modell → Textur. Der Anzeigename kommt unabhängig davon aus der Sprachdatei.'},
+  {t:'fill',q:'Vervollständige das Modell models/item/ruby.json',code:`{
+  "parent": "minecraft:item/___",
+  "textures": {
+    "layer0": "modid:item/___"
+  }
+}`,chips:['generated','ruby','handheld_rod','block'],a:['generated','ruby'],why:'`item/generated` ist die Vorlage für flache Items. `layer0` zeigt auf die Textur `textures/item/ruby.png` (ohne Endung).'},
+  {t:'mc',q:'Worauf verweist "model" in items/ruby.json?',opts:['Auf das Modell models/item/ruby.json','Auf die Java-Klasse','Auf das Rezept','Auf die Welt'],a:0,why:'Die Item-Definition sagt dem Spiel, welches Modell es für das Item benutzen soll.'},
+  {t:'mc',q:'Wie lautet der Übersetzungsschlüssel für das Item "ruby" der Mod "modid"?',opts:['item.modid.ruby','modid.item.ruby','ruby.modid.item','item:modid:ruby'],a:0,why:'Schema: `item.<modid>.<name>`. Bei Blöcken `block.<modid>.<name>`.'},
+  {t:'fill',q:'Fülle die Sprachdatei lang/de_de.json',code:`{
+  "item.modid.___": "___"
+}`,chips:['ruby','Rubin','Ruby','modid'],a:['ruby','Rubin'],why:'Links der Schlüssel (nur Kleinbuchstaben, passend zum Identifier), rechts der Anzeigename für den Spieler.'},
+  {t:'mc',q:'Dein Item zeigt ein lila-schwarzes Schachbrett. Wo liegt vermutlich der Fehler?',opts:['Modell oder Textur fehlt oder ein Pfad ist falsch geschrieben','Der Java-Code ist falsch','Gradle ist veraltet','Der Spieler hat zu wenig XP'],a:0,why:'Das Schachbrett ist Minecrafts „fehlende Textur“. Kontrolliere Dateiname, Ordner und Pfade in den JSON-Dateien.'},
+  {t:'bug',q:'Welche Zeile enthält den Fehler?',code:['{','  "parent": "minecraft:item/generated",','  "texture": {','    "layer0": "modid:item/ruby"','  }','}'],a:2,why:'Der Schlüssel heißt `textures` (Mehrzahl). Ein Tippfehler führt zur fehlenden Textur.'},
+  {t:'mc',q:'Wie bringst du das Item ins Kreativmenü?',opts:['Über ein Fabric-API-Event für Kreativ-Tabs, z. B. ItemGroupEvents.modifyEntriesEvent(…)','Das passiert automatisch','Per fabric.mod.json','Mit einer Textdatei im Ordner data'],a:0,chk:true,why:'Ein Item erscheint nicht von selbst im Kreativmenü. Die Fabric API bietet dafür Events. Namen und Parameter bitte in der Fabric-Doku prüfen.'}
+ ]}
+]},
+/* ---------------------------------------------------------------- 5 */
+{id:'c5',title:'Blöcke',sub:'Block, Blockstate, Loot-Table & Rezept',c:'#e0533d',d:'#a93a29',lessons:[
+ {id:'c5l1',title:'Block registrieren',icon:'🧱',desc:'Der Unterschied zwischen Block und Block-Item und wie du beides anmeldest.',tasks:[
+  {t:'mc',q:'Was ist der Unterschied zwischen Block und BlockItem?',opts:['Block = Objekt in der Welt, BlockItem = Item im Inventar, das den Block platziert','Es gibt keinen Unterschied','Block ist für den Client, BlockItem für den Server','BlockItem ist nur für Kisten'],a:0,why:'Ein Block steht in der Welt. Damit ihn der Spieler im Inventar hat und setzen kann, braucht er zusätzlich ein Item – das BlockItem.'},
+  {t:'match',q:'Ordne zu',pairs:[['Block','Verhalten und Eigenschaften in der Welt'],['BlockItem','Item-Form zum Platzieren'],['BlockState','Konkrete Variante, z. B. Ausrichtung'],['BlockEntity','Block mit eigenen Daten, z. B. Truhe']],why:'Für einen einfachen Rubinblock reichen Block und BlockItem. BlockEntity brauchst du erst, wenn ein Block Daten speichern muss.'},
+  {t:'tf',q:'Wahr oder falsch?',s:'Zu jedem registrierten Block gibt es automatisch ein Item im Inventar.',a:false,why:'Das BlockItem musst du selbst registrieren – sonst kannst du den Block nicht als Item halten.'},
+  {t:'order',q:'In welcher Reihenfolge registrierst du einen Block?',lines:['// 1. Identifier und Schlüssel bauen','// 2. Block erzeugen und registrieren','// 3. BlockItem erzeugen und registrieren','// 4. Block zurückgeben'],why:'Das BlockItem braucht den fertigen Block, deshalb zuerst der Block, dann das Item.'},
+  {t:'fill',q:'Welche Registry brauchst du für den Block?',code:`Registry.register(BuiltInRegistries.___, key, block);`,chips:['BLOCK','ITEM','ENTITY','SOUND'],a:['BLOCK'],chk:true,why:'Das Prinzip ist wie bei Items, nur mit der Block-Registry. Genaue Namen bitte in der Doku prüfen.'},
+  {t:'mc',q:'Was gehört in die Block-Eigenschaften (Properties)?',opts:['Härte, Leuchtkraft, Geräuschart und Ähnliches','Der Anzeigename','Die Textur','Das Rezept'],a:0,why:'Properties beschreiben das Verhalten. Name, Textur und Rezept kommen aus Ressourcen-Dateien.'},
+  {t:'type',q:'Wie heißt die Klasse, die einen Block als Item ins Inventar bringt?',a:['BlockItem'],ph:'Klassenname …',hint:'Zwei Wörter, zusammengeschrieben.',why:'Der Name verrät es: Ein Item, das einen Block repräsentiert.'},
+  {t:'tf',q:'Wahr oder falsch?',s:'Blöcke werden wie Items registriert: gleiche Methode, nur eine andere Registry.',a:true,why:'Das Muster `Registry.register(Registry, Name, Objekt)` gilt für alle Registries – Entitäten, Sounds, Effekte …'}
+ ]},
+ {id:'c5l2',title:'Blockstate & Modell',icon:'🗂️',desc:'Wie der Block sein Aussehen bekommt.',tasks:[
+  {t:'mc',q:'Was legt blockstates/ruby_block.json fest?',opts:['Welches Modell bei welchem Zustand benutzt wird','Die Härte des Blocks','Die Drops','Den Namen auf Deutsch'],a:0,why:'Ein Block kann Zustände haben (z. B. Ausrichtung). Die Blockstate-Datei ordnet jedem Zustand ein Modell zu.'},
+  {t:'fill',q:'Vervollständige die Blockstate-Datei',code:`{
+  "variants": {
+    "": { "model": "modid:block/___" }
+  }
+}`,chips:['ruby_block','ruby','item','generated'],a:['ruby_block'],why:'Der leere Schlüssel `""` steht für „ohne besondere Zustände“. Das Modell liegt in `models/block/ruby_block.json`.'},
+  {t:'match',q:'Welcher Ordner enthält was?',pairs:[['blockstates/','Welches Modell bei welchem Zustand'],['models/block/','Form des Blocks, z. B. cube_all'],['textures/block/','Bilder der Seiten'],['items/','Item-Definition für das Inventar']],why:'Für Blöcke brauchst du ein Modell UND eine Item-Definition, sonst fehlt das Bild im Inventar.'},
+  {t:'fill',q:'Vervollständige das Block-Modell',code:`{
+  "parent": "minecraft:block/___",
+  "textures": { "all": "modid:block/ruby_block" }
+}`,chips:['cube_all','generated','cube_bottom_top','item'],a:['cube_all'],why:'`cube_all` zeigt auf allen Seiten dieselbe Textur. Für unterschiedliche Seiten nimmst du andere Vorlagen.'},
+  {t:'bug',q:'Ein Pfad ist falsch. Welcher?',code:['assets/modid/blockstates/ruby_block.json','assets/modid/models/block/ruby_block.json','assets/modid/textures/blocks/ruby_block.png','assets/modid/lang/en_us.json'],a:2,why:'Der Ordner heißt `textures/block` (Einzahl). Auch bei Items ist es `textures/item`.'},
+  {t:'tf',q:'Wahr oder falsch?',s:'Ohne Item-Definition (items/ruby_block.json) erscheint der Block im Inventar ohne richtiges Modell.',a:true,why:'Das Item ist ein eigenes Objekt und braucht seine eigene Definition, auch wenn es nur auf das Block-Modell zeigt.'},
+  {t:'type',q:'Wie lautet der Übersetzungsschlüssel für den Block "ruby_block" der Mod "modid"?',a:['block.modid.ruby_block'],ph:'block.…',hint:'Schema: block.<modid>.<name>',why:'Blöcke verwenden `block.` statt `item.`.'},
+  {t:'task',q:'Block mit Textur im Spiel',steps:['Textur textures/block/ruby_block.png anlegen','Blockstate und Modell als JSON anlegen','Items-Definition anlegen','Mit runClient starten','Den Block ins Inventar geben und setzen'],cq:'Wie sieht der Block aus, wenn die Textur fehlt? (Stichwort Farbe)',re:['(lila|violett|pink|schwarz|schachbrett|magenta)'],ph:'Stichwort …',exp:'lila-schwarzes Schachbrett (Magenta)',why:'Das Muster erkennst du ab jetzt sofort: lila-schwarz = irgendwo fehlt eine Datei oder ein Pfad stimmt nicht.'}
+ ]},
+ {id:'c5l3',title:'Loot-Table & Rezept',icon:'⚒️',desc:'Was der Block fallen lässt und wie man ihn herstellt.',tasks:[
+  {t:'mc',q:'Dein Block fällt beim Abbauen nichts. Was fehlt?',opts:['Eine Loot-Table für den Block','Ein Rezept','Eine Textur','Ein Logger'],a:0,why:'Welche Items ein Block droppt, steht in einer Loot-Table unter `data/<modid>/loot_table/blocks/`.'},
+  {t:'fill',q:'Was soll der Block droppen?',code:`"entries": [{
+  "type": "minecraft:item",
+  "name": "modid:___"
+}]`,chips:['ruby_block','ruby','diamond','stone'],a:['ruby_block'],why:'Hier soll der Block sich selbst droppen. Für Erze würdest du etwas anderes eintragen.'},
+  {t:'match',q:'Was bedeutet was?',pairs:[['data/modid/loot_table/blocks','Drops von Blöcken'],['data/modid/recipe','Rezepte'],['pools','Gruppen von möglichen Drops'],['rolls','Wie oft gewürfelt wird']],why:'Seit Minecraft 1.21 heißen die Ordner in der Einzahl (`loot_table`, `recipe`). In alten Tutorials steht noch die Mehrzahl.'},
+  {t:'bug',q:'Ein Pfad ist veraltet bzw. falsch. Welcher?',code:['data/modid/loot_table/blocks/ruby_block.json','data/modid/loot_tables/blocks/ruby_block.json','data/modid/recipe/ruby_block.json'],a:1,why:'Die Mehrzahl `loot_tables` war früher üblich. Heute heißt der Ordner `loot_table`.'},
+  {t:'fill',q:'Ein Rezept für 9 Rubine → 1 Rubinblock',code:`{
+  "type": "minecraft:___",
+  "pattern": ["###", "###", "###"],
+  "key": { "#": "modid:ruby" },
+  "result": { "id": "modid:___", "count": 1 }
+}`,chips:['crafting_shaped','crafting_shapeless','smelting','ruby_block','ruby'],a:['crafting_shaped','ruby_block'],chk:true,why:'`crafting_shaped` bedeutet: Die Anordnung zählt (bei `crafting_shapeless` nicht). Das Format von `key` und `result` hat sich in mehreren Versionen geändert, bitte in der Doku prüfen.'},
+  {t:'mc',q:'Wofür steht # im Rezept-Muster?',opts:['Für ein Zeichen, das unter "key" einer Zutat zugeordnet wird','Für ein Leerfeld','Für einen Kommentar','Für einen Fehler'],a:0,why:'Jedes Zeichen im Muster ist ein Platzhalter. Ein Leerzeichen steht für ein leeres Feld.'},
+  {t:'tf',q:'Wahr oder falsch?',s:'Rezepte gehören in den Ordner assets/<modid>/.',a:false,why:'Rezepte sind Spielregeln und gehören nach `data/<modid>/recipe/`.'},
+  {t:'order',q:'Was brauchst du für einen kompletten Block? (empfohlene Reihenfolge)',lines:['Block und BlockItem registrieren','Blockstate, Modell und Textur anlegen','Übersetzung eintragen','Loot-Table und Rezept hinzufügen'],why:'Erst die Existenz (Java), dann das Aussehen (assets), dann die Regeln (data). So findest du Fehler schneller.'}
+ ]}
+]},
+/* ---------------------------------------------------------------- 6 */
+{id:'c6',title:'Events',sub:'Auf Spielereignisse reagieren',c:'#14b8a6',d:'#0e8a7d',lessons:[
+ {id:'c6l1',title:'Events verstehen',icon:'⚡',desc:'Hooks, Callbacks und Lambdas – dein Code läuft, wenn etwas passiert.',tasks:[
+  {t:'mc',q:'Was ist ein Event?',opts:['Ein Haken, an den du Code hängst, der bei einem Ereignis automatisch läuft','Eine Datei im Ordner data','Ein Minecraft-Update','Eine Texturdatei'],a:0,why:'Statt selbst ständig nachzuschauen, lässt du dich benachrichtigen: „Wenn ein Spieler beitritt, führe MEINEN Code aus.“'},
+  {t:'match',q:'Ordne die Begriffe zu',pairs:[['Event','Ereignis im Spiel, an das man sich hängt'],['Callback','Dein Code, der bei dem Ereignis läuft'],['register','Meldet deinen Callback an'],['Lambda','Kurzschreibweise (a, b) -> { … }']],why:'Das Muster `EVENT.register(parameter -> { … })` begegnet dir in der Fabric API ständig.'},
+  {t:'tf',q:'Wahr oder falsch?',s:'Die meisten Events, die du für Mods brauchst, stellt die Fabric API bereit, nicht der Loader allein.',a:true,why:'Der Loader bleibt schlank. Die Fabric API liefert die Events, z. B. für Server-Ticks oder Spielerbeitritt.'},
+  {t:'fill',q:'Hänge Code an das Tick-Event',code:`ServerTickEvents.END_SERVER_TICK.___(server -> {
+    // läuft jeden Tick
+});`,chips:['register','call','add','run'],a:['register'],why:'`register` nimmt deinen Lambda entgegen und ruft ihn bei jedem Ereignis auf.'},
+  {t:'mc',q:'Du kennst @EventHandler bei Plugins. Wie funktioniert es bei Fabric?',opts:['Du meldest einen Lambda per register(…) bei einem Event an – keine Annotation nötig','Mit @EventHandler genau wie bei Bukkit','Mit einer XML-Datei','Gar nicht'],a:0,why:'Plugins nutzen Annotationen auf Methoden. Fabric nutzt Funktionen, die du bei einem Event registrierst. Das Konzept „bei X mache Y“ ist dasselbe.'},
+  {t:'bug',q:'Welche Zeile ist falsch?',code:['ServerTickEvents.END_SERVER_TICK.register(server -> {','    LOGGER.info("Tick");',')'],a:2,why:'Der Lambda-Block schließt mit `});` – geschweifte Klammer, Klammer, Semikolon.'},
+  {t:'type',q:'Wie heißt die Methode, mit der du einen Callback bei einem Fabric-Event anmeldest?',a:['register','register()'],ph:'Methodenname …',hint:'Sie steht in jedem Beispiel nach dem Event-Namen.',why:'`EVENT.register(...)` – fast immer dasselbe Muster.'},
+  {t:'order',q:'Bringe die Event-Anmeldung in die richtige Reihenfolge',lines:['public void onInitialize() {','    ServerTickEvents.END_SERVER_TICK.register(server -> {','        // dein Code','    });','}'],why:'Die Anmeldung gehört in `onInitialize()`, damit sie beim Start einmalig passiert.'}
+ ]},
+ {id:'c6l2',title:'Praktische Events',icon:'🎯',desc:'Beitritt, Tick und Blockabbau – typische Events im Einsatz.',tasks:[
+  {t:'match',q:'Welches Event passt zu welchem Ereignis?',pairs:[['ServerLifecycleEvents.SERVER_STARTED','Server ist hochgefahren'],['ServerPlayConnectionEvents.JOIN','Spieler tritt dem Server bei'],['PlayerBlockBreakEvents.AFTER','Block wurde abgebaut'],['ServerTickEvents.END_SERVER_TICK','Am Ende jedes Server-Ticks']],chk:true,why:'Diese Namen kenne ich aus der Fabric API, aber Paket- und Parameterdetails für 26.4 bitte in der Doku prüfen.'},
+  {t:'mc',q:'Du loggst in END_SERVER_TICK. Wie oft pro Sekunde?',opts:['20-mal','1-mal','60-mal','Nur beim Start'],a:0,why:'Minecraft rechnet mit 20 Ticks pro Sekunde. Zu viel Arbeit pro Tick lässt das Spiel ruckeln.'},
+  {t:'tf',q:'Wahr oder falsch?',s:'Code in einem Tick-Event sollte schnell sein, sonst laggt der Server.',a:true,why:'Der Tick hat 50 ms Zeit. Rechne nie unnötig viel pro Tick.'},
+  {t:'fill',q:'Logge die Position des abgebauten Blocks',code:`PlayerBlockBreakEvents.AFTER.register((world, player, pos, state, entity) -> {
+    LOGGER.info("Block abgebaut bei {}", ___);
+});`,chips:['pos','world','MOD_ID','state'],a:['pos'],chk:true,why:'Die Parameterliste des Events ist vorgegeben. Prüfe sie bei einer neuen Version immer in der Doku.'},
+  {t:'bug',q:'Welche Zeile ist das Problem?',code:['int counter = 0;','ServerTickEvents.END_SERVER_TICK.register(server -> {','    counter++;','});'],a:2,why:'In Lambdas darfst du lokale Variablen nicht verändern (sie müssen „effectively final“ sein). Nimm ein `static`-Feld oder einen `AtomicInteger`.'},
+  {t:'mc',q:'Wie zählst du Ticks richtig?',opts:['Mit einem static-Feld, z. B. private static int ticks','Mit einer lokalen Variable im Lambda','Mit einer Konstante','Gar nicht möglich'],a:0,why:'Felder der Klasse darf der Lambda ändern. Lokale Variablen nicht.'},
+  {t:'type',q:'Wie nennt man den Pfeil in (a, b) -> { … }? Gib die zwei Zeichen ein',a:['->'],ph:'zwei Zeichen',hint:'Minus und Größer-als.',why:'Der Pfeil trennt Parameter und Code des Lambdas.'},
+  {t:'task',q:'Ein JOIN-Event ausprobieren',steps:['In onInitialize() ServerPlayConnectionEvents.JOIN.register(…) anlegen','Im Lambda LOGGER.info mit dem Spielernamen aufrufen','runClient starten und eine Welt öffnen','In der IntelliJ-Konsole nach deiner Ausgabe suchen'],cq:'Welches Log-Level steht vor deiner Zeile? (INFO, WARN oder ERROR)',re:['^info$'],ph:'INFO / WARN / ERROR',exp:'INFO',chk:true,why:'Logs sind dein wichtigstes Werkzeug beim Testen. Der genaue Event-Aufbau steht in der Fabric-Doku.'}
+ ]},
+ {id:'c6l3',title:'Client, Server & Spieler',icon:'🎮',desc:'Auf welcher Seite läuft dein Event und was darfst du dort tun?',tasks:[
+  {t:'mc',q:'Auf welcher Seite laufen ServerTickEvents?',opts:['Auf dem Server (auch im Einzelspieler der integrierte)','Nur im Client','Nur im Menü','In der Fabric-Doku'],a:0,why:'Server-Events laufen dort, wo die Spiellogik ist. Im Einzelspieler ist das der integrierte Server.'},
+  {t:'match',q:'Ordne die Begriffe zu',pairs:[['Server-Seite','Spiellogik und Welt'],['Client-Seite','Anzeige und Eingabe'],['Netzwerk-Paket','Nachricht zwischen Client und Server'],['Einzelspieler','Client plus integrierter Server']],why:'Wenn du sauber trennst, funktioniert dein Mod überall.'},
+  {t:'fill',q:'Schicke dem Spieler eine Nachricht',code:`player.sendSystemMessage(Component.___("Willkommen!"));`,chips:['literal','text','of','new'],a:['literal'],chk:true,why:'Die Idee: Ein Text-Objekt erzeugen und an den Spieler senden. Klassen- und Methodennamen unbedingt in der Doku prüfen.'},
+  {t:'order',q:'Willkommensnachricht beim Beitritt',lines:['ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {','    var player = handler.getPlayer();','    player.sendSystemMessage(Component.literal("Willkommen!"));','});'],chk:true,why:'Event anmelden → Spieler holen → Nachricht senden. Die Namen können sich ändern; bitte gegen die Fabric-Doku prüfen.'},
+  {t:'bug',q:'Welche Zeile gehört nicht in Server-Code?',code:['ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {','    Minecraft.getInstance().setScreen(null);','});'],a:1,why:'`Minecraft.getInstance()` ist eine Client-Klasse und fehlt auf dem Server – das würde dort abstürzen.'},
+  {t:'tf',q:'Wahr oder falsch?',s:'Die Fabric API bietet viele Events in Server- und in Client-Varianten (z. B. ClientTickEvents).',a:true,why:'Prüfe immer, ob dein Code auf dem Server, im Client oder auf beiden Seiten laufen soll.'},
+  {t:'mc',q:'Was bewirkt in vielen Fabric-Callbacks ein Ergebnis wie PASS?',opts:['Die Aktion wird an weitere Handler/Vanilla weitergereicht','Der Spieler wird bestraft','Das Spiel wird beendet','Das Event wird gelöscht'],a:0,chk:true,why:'Bei Callbacks mit Ergebnis steuern PASS, SUCCESS und FAIL den weiteren Ablauf. Die genauen Typen bitte in der Fabric-Doku prüfen.'},
+  {t:'type',q:'Wie nennt man die Kurzschreibweise (a, b) -> … in Java?',a:['lambda','lambda-ausdruck','lambdaausdruck','lambda ausdruck','lambda expression'],ph:'Ein Begriff …',hint:'Griechischer Buchstabe.',why:'Ein Lambda ist eine Funktion ohne Namen, die du direkt weitergibst.'}
+ ]}
+]},
+/* ---------------------------------------------------------------- 7 */
+{id:'c7',title:'Abschlussprojekt',sub:'Dein Rubin-Mod von A bis Z',c:'#ffc800',d:'#d29a00',tc:'#5a4200',lessons:[
+ {id:'c7l1',title:'Planung',icon:'📝',desc:'Idee, Mod-ID und Projekt-Template.',tasks:[
+  {t:'order',q:'Wie startest du ein Mod-Projekt? Bringe die Schritte in Reihenfolge',lines:['Idee festlegen (Rubin und Rubinblock)','Mod-ID und Paketnamen wählen','Template generieren und in IntelliJ öffnen','Versionen und Java-Version prüfen'],why:'Gute Planung spart später Umbenennungen. Mod-ID und Paket sind im ganzen Projekt verstreut.'},
+  {t:'mc',q:'Welche Mod-ID ist gültig?',opts:['ruby_mod','RubyMod','ruby mod','Ruby-Mod!'],a:0,why:'Kleinbuchstaben, Ziffern und Unterstrich – kein Leerzeichen, keine Sonderzeichen.'},
+  {t:'tf',q:'Wahr oder falsch?',s:'Eine Mod-ID wird komplett klein geschrieben.',a:true,why:'Sie wird später zum Namespace deiner Identifier. Diese erlauben keine Großbuchstaben.'},
+  {t:'match',q:'Ordne die Begriffe zu',pairs:[['Mod-ID','Namespace für Identifier und Ordner'],['maven_group','Paket-Präfix deines Codes'],['archives_base_name','Dateiname der .jar'],['name','Anzeigename in der Modliste']],why:'Je klarer die Namen, desto weniger Verwirrung später.'},
+  {t:'fill',q:'Fülle die Steckbrief-Datei aus',code:`{
+  "schemaVersion": 1,
+  "id": "___",
+  "version": "\${version}",
+  "name": "Ruby Mod",
+  "environment": "___"
+}`,chips:['ruby_mod','RubyMod','*','client'],a:['ruby_mod','*'],why:'Items und Blöcke gehören auf beide Seiten, daher `*`. `${version}` ist ein Platzhalter, den Gradle beim Bauen mit deiner Mod-Version füllt.'},
+  {t:'mc',q:'Warum baust du zuerst ein Item, dann einen Block und dann Events?',opts:['Vom Einfachen zum Komplexen: Jeder Schritt baut auf dem vorigen auf','Das ist zufällig','Events sind verboten','Blöcke brauchen kein Item'],a:0,why:'So findest du Fehler gezielt: Wenn das Item läuft, weißt du, dass das Grundgerüst stimmt.'},
+  {t:'type',q:'Wie heißt die Gradle-Task, die Minecraft mit deinem Mod startet?',a:['runClient','./gradlew runClient','gradlew runClient'],ph:'Task …',hint:'Beginnt mit „run“.',why:'`runClient` startet Minecraft mit deinem Mod in einer Entwicklungsumgebung.'},
+  {t:'task',q:'Dein Projekt starten',steps:['Fabric-Template-Generator öffnen und Minecraft 26.4 wählen','Projekt herunterladen, entpacken und in IntelliJ öffnen','Gradle-Sync abwarten','runClient ausführen'],cq:'Welche Minecraft-Version steht im Spiel, z. B. im Titelfenster?',re:['26\\.4'],ph:'z. B. 26.4',exp:'26.4',why:'Wenn das Spiel startet, ist dein Grundgerüst in Ordnung. Alles Weitere sind kleine Erweiterungen.'}
+ ]},
+ {id:'c7l2',title:'Rubin-Mod bauen',icon:'🔨',desc:'Alles zusammensetzen: Item, Block, Dateien und Init-Aufrufe.',tasks:[
+  {t:'order',q:'Baue den Rubin-Mod in sinnvoller Reihenfolge',lines:['ModItems: RUBY registrieren','ModBlocks: RUBY_BLOCK registrieren','Texturen, Modelle und Übersetzungen anlegen','Loot-Table und Rezept ergänzen','Event: Willkommensnachricht'],why:'Registrieren → aussehen lassen → Regeln → Zusatzfunktionen.'},
+  {t:'mc',q:'Wo rufst du ModItems.init() und ModBlocks.init() auf?',opts:['In onInitialize() der Hauptklasse','In fabric.mod.json','In gradle.properties','In der Sprachdatei'],a:0,why:'Genau dort startet dein Mod. Die Aufrufe laden die Klassen und registrieren die Inhalte.'},
+  {t:'match',q:'Woran erkennst du was?',pairs:[['RUBY','Java-Konstante des Items'],['ruby','Pfad des Identifiers'],['item.modid.ruby','Übersetzungsschlüssel'],['textures/item/ruby.png','Textur-Datei']],why:'Eine Idee, viele Namen: Alle müssen zusammenpassen, damit am Ende alles funktioniert.'},
+  {t:'bug',q:'Welche Zeile ist falsch?',code:['public class RubyMod implements ModInitializer {','    public static final String MOD_ID = "ruby_mod";','    public void onInitialize() {','        ModItems.RUBY;','    }','}'],a:3,why:'`ModItems.RUBY;` ist keine Anweisung. Du willst die Klasse laden: `ModItems.init();`'},
+  {t:'fill',q:'Rufe beide Init-Methoden auf',code:`ModItems.___();
+ModBlocks.___();`,chips:['init','init','RUBY','new'],a:['init','init'],why:'Beide Klassen werden beim Start einmal geladen. Beide Methoden heißen hier `init`.'},
+  {t:'tf',q:'Wahr oder falsch?',s:'Der Block muss registriert werden, bevor sein BlockItem registriert wird.',a:true,why:'Das BlockItem braucht eine Referenz auf den fertigen Block.'},
+  {t:'type',q:'In welchem Ordner unter assets/<modid>/ liegt die Blockstate-Datei?',a:['blockstates'],ph:'Ordnername …',hint:'Mehrzahl.',why:'`assets/<modid>/blockstates/<name>.json`.'},
+  {t:'mc',q:'Dein Rubinblock dropt nichts. Wo suchst du zuerst?',opts:['data/<modid>/loot_table/blocks/ruby_block.json','assets/<modid>/lang/en_us.json','gradle.properties','fabric.mod.json'],a:0,why:'Drops stehen in der Loot-Table. Hilfreich: Pfad und Name im Ordner exakt prüfen.'}
+ ]},
+ {id:'c7l3',title:'Testen & Debuggen',icon:'🐞',desc:'Fehler lesen, verstehen und beheben.',tasks:[
+  {t:'mc',q:'Wo liest du Fehlermeldungen beim Start?',opts:['In der Run-Konsole von IntelliJ oder in logs/latest.log','Nur im Chat','In den Optionen','In der Textur'],a:0,why:'Die Konsole zeigt alles, was beim Start passiert. Oben steht oft die Ursache („Caused by: …“).'},
+  {t:'match',q:'Ordne zu',pairs:[['runClient','Startet Minecraft mit deinem Mod'],['build','Erzeugt die .jar'],['build/libs','Ordner mit der fertigen .jar'],['Gradle Sync','Liest das Projekt neu ein']],why:'Diese vier Begriffe brauchst du jeden Tag.'},
+  {t:'order',q:'So gehst du bei einem Absturz vor',lines:['Fehlermeldung in der Konsole lesen','Die Zeile „Caused by“ suchen','Datei und Zeile im Stacktrace anklicken','Fehler beheben und neu starten'],why:'Lies von unten nach oben und suche die Ursache. Der Stacktrace zeigt dir die Stelle in deinem Code.'},
+  {t:'tf',q:'Wahr oder falsch?',s:'Eine Warnung zu einem fehlenden Modell in der Konsole ist harmlos und kann ignoriert werden.',a:false,why:'Meist zeigt das Spiel dann das lila Schachbrett. Beheb die Ursache: Dateiname oder Pfad stimmt nicht.'},
+  {t:'mc',q:'In der Konsole steht „Non [a-z0-9/._-] character in path“. Was bedeutet das?',opts:['Ein Identifier-Pfad enthält ein ungültiges Zeichen, z. B. Großbuchstaben','Gradle ist zu alt','Java fehlt','Die Textur ist zu groß'],a:0,why:'Der Pfad eines Identifiers darf nur `a-z`, `0-9`, `/`, `.`, `_` und `-` enthalten.'},
+  {t:'bug',q:'Welche Zeile in diesem Rezept macht die JSON-Datei ungültig?',code:['{','  "type": "minecraft:crafting_shaped",','  "pattern": ["###"],','  "result": { "id": "modid:ruby", "count": 1 },','}'],a:3,why:'Nach dem letzten Eintrag darf kein Komma stehen. JSON verzeiht keine Kommas am Ende.'},
+  {t:'type',q:'Mit welchem Gradle-Befehl baust du die .jar? ./gradlew …',a:['build','./gradlew build','gradlew build'],ph:'… ',hint:'Ein Wort.',why:'`build` erzeugt die .jar in `build/libs`.'},
+  {t:'task',q:'Dein Mod als fertige .jar',steps:['./gradlew build in der IntelliJ-Konsole ausführen','Ordner build/libs öffnen','Die .jar ohne -sources und -dev auswählen','Optional: In den mods-Ordner eines Fabric-Spiels kopieren'],cq:'Welche Versionsnummer steht im Dateinamen der .jar?',re:['\\d+\\.\\d+\\.\\d+'],ph:'z. B. 1.0.0',exp:'z. B. 1.0.0',why:'Glückwunsch! Du kannst einen Mod bauen, testen und weitergeben.'}
+ ]}
+]}
+];
+
+/* =====================================================================
+   KERN: Konstanten, Zustand, Helfer
+   ===================================================================== */
+const KEY='modlern.v1',HMAX=5,HINT=25*60*1000,HEART_COST=30,FREEZE_COST=50,FREEZE_MAX=2;
+const LESSONS=[];
+COURSE.forEach((c,ci)=>c.lessons.forEach((l,li)=>{l.cid=c.id;l.ci=ci;l.li=li;l.idx=LESSONS.length;l.tasks.forEach((t,i)=>{t.id=l.id+'#'+i;});LESSONS.push(l);}));
+const LBYID=Object.fromEntries(LESSONS.map(l=>[l.id,l]));
+const TBYID={};LESSONS.forEach(l=>l.tasks.forEach(t=>{TBYID[t.id]=t;}));
+const SKINS=[{n:'Klassik',c:'#5cb338'},{n:'Diamant',c:'#3fd0e0'},{n:'Gold',c:'#f3c21a'},{n:'TNT',c:'#e5483f'},{n:'Ender',c:'#9b5de5'},{n:'Schnee',c:'#dfe8ee'}];
+const TIERS=[{n:'Holz-Liga',ic:'🪵',c:'#b9855a'},{n:'Stein-Liga',ic:'🪨',c:'#9aa0a6'},{n:'Eisen-Liga',ic:'⛓️',c:'#b7bcc2'},{n:'Gold-Liga',ic:'🥇',c:'#ffc800'},{n:'Diamant-Liga',ic:'💎',c:'#3fd0e0'},{n:'Netherit-Liga',ic:'🔥',c:'#8a5a6e'}];
+const BOTS=['Redstone Rudi','Lava Lena','Pixelpirat','Gradle Greta','Obsidian Otto','Enderfuchs','Kürbis-Kai','Schaf Sabine','Diamantine','Creeper-Conny','Loot-Luis','Block Berta','Tick-Tom','Bytebiene','Hopper Hanna','Netherwolf'];
+const SAY=['Hi! Bereit für ein bisschen Redstone-Code?','Tipp: Mod-IDs schreibt man immer klein.','Vergiss den Gradle-Sync nicht!','Strg+Alt+L macht deinen Code hübsch.','Ein Creeper-Bug? Ich zische nur vor Freude!','Lies Fehlermeldungen von oben nach unten.','Nur noch eine Lektion … 😉','Alles hängt an der Minecraft-Version!','Lila-schwarz heißt: Datei oder Pfad fehlt.'];
+const PRAISE=['Stark!','Genau!','Perfekt!','Super!','Richtig!','Klasse!','Sauber!'];
+const MISS=['Leider falsch','Nicht ganz','Knapp daneben','Das war es nicht'];
+const LBL={mc:'Multiple Choice',fill:'Lückentext',order:'Zeilen sortieren',bug:'Fehler finden',match:'Zuordnen',tf:'Wahr oder falsch',type:'Eintippen',task:'Praxis in IntelliJ'};
+const ACH=[
+ {id:'first',ic:'🌱',n:'Erster Schritt',d:'Erste Lektion abgeschlossen',f:s=>s.stats.les>=1},
+ {id:'perf1',ic:'💎',n:'Fehlerfrei',d:'Erste fehlerfreie Lektion',f:s=>s.stats.perf>=1},
+ {id:'xp100',ic:'⭐',n:'100 XP',d:'100 XP gesammelt',f:s=>s.xp>=100},
+ {id:'xp500',ic:'🌟',n:'500 XP',d:'500 XP gesammelt',f:s=>s.xp>=500},
+ {id:'str3',ic:'🔥',n:'3 Tage Streak',d:'3 Tage in Folge gelernt',f:s=>s.best>=3},
+ {id:'str7',ic:'🚀',n:'7 Tage Streak',d:'7 Tage in Folge gelernt',f:s=>s.best>=7},
+ {id:'str30',ic:'👑',n:'30 Tage Streak',d:'30 Tage in Folge gelernt',f:s=>s.best>=30},
+ {id:'combo5',ic:'⚡',n:'Kombo-König',d:'5 richtige Antworten in Folge',f:s=>s.stats.combo>=5},
+ {id:'ch1',ic:'🧰',n:'Grundlagen-Profi',d:'Kapitel 1 abgeschlossen',f:s=>chapDone(s,0)},
+ {id:'ch4',ic:'⛏️',n:'Item-Schmied',d:'Kapitel 4 abgeschlossen',f:s=>chapDone(s,3)},
+ {id:'ch6',ic:'🎯',n:'Event-Meister',d:'Kapitel 6 abgeschlossen',f:s=>chapDone(s,5)},
+ {id:'all',ic:'🏆',n:'Mod-Meister',d:'Alle Kapitel abgeschlossen',f:s=>LESSONS.every(l=>s.prog[l.id]&&s.prog[l.id].done)},
+ {id:'rich',ic:'💰',n:'Gem-Sammler',d:'100 Gems besessen',f:s=>s.gems>=100},
+ {id:'freeze',ic:'🧊',n:'Vorsorge',d:'Streak-Freeze gekauft',f:s=>s.stats.bought>=1},
+ {id:'league',ic:'🥈',n:'Aufsteiger',d:'In eine höhere Liga aufgestiegen',f:s=>s.lg.tier>=1}
+];
+function chapDone(s,ci){return COURSE[ci].lessons.every(l=>s.prog[l.id]&&s.prog[l.id].done);}
+const QPOOL=[
+ {id:'xp30',t:'Sammle 30 XP',k:'xp',n:30,g:10,ic:'⚡'},
+ {id:'les2',t:'Schließe 2 Lektionen ab',k:'les',n:2,g:10,ic:'📘'},
+ {id:'ok10',t:'Beantworte 10 Aufgaben richtig',k:'ok',n:10,g:8,ic:'✅'},
+ {id:'perf1',t:'Eine Lektion fehlerfrei',k:'perf',n:1,g:12,ic:'💎'},
+ {id:'combo5',t:'5 richtige Antworten in Folge',k:'combo',n:5,g:8,ic:'🔥'},
+ {id:'xp50',t:'Sammle 50 XP',k:'xp',n:50,g:15,ic:'🌟'}
+];
+
+function defaults(){return{v:1,name:'Spieler',skin:0,onboarded:false,goal:20,xp:0,gems:20,hearts:HMAX,hAt:0,streak:0,best:0,lastDay:'',freezes:0,
+ prog:{},hist:{},q:{d:'',xp:0,les:0,ok:0,perf:0,combo:0,claimed:{},goalPaid:false},ach:{},weak:{},
+ set:{sound:true,haptic:true,dark:null},lg:{tier:0,week:'',wxp:0,pend:null},stats:{ok:0,tot:0,les:0,perf:0,secs:0,combo:0,bought:0}};}
+let mem=null;
+function load(){const d=defaults();try{const r=localStorage.getItem(KEY);if(r){const o=JSON.parse(r);for(const k in o){if(o[k]&&typeof o[k]==='object'&&!Array.isArray(o[k])&&d[k]&&typeof d[k]==='object')Object.assign(d[k],o[k]);else d[k]=o[k];}return d;}}catch(e){}return d;}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){mem=S;}}
+let S=load();
+
+/* ---- Helfer ---- */
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=s=>esc(s).replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>');
+const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e;};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]];}return a;};
+const pick=a=>a[Math.random()*a.length|0];
+const pad=n=>String(n).padStart(2,'0');
+const dkey=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today=()=>dkey(new Date());
+const dayDiff=(a,b)=>Math.round((new Date(b+'T12:00:00')-new Date(a+'T12:00:00'))/864e5);
+const weekStart=(d=new Date())=>{const x=new Date(d.getFullYear(),d.getMonth(),d.getDate());x.setDate(x.getDate()-((x.getDay()+6)%7));return x;};
+const mmss=s=>pad(Math.floor(s/60))+':'+pad(Math.floor(s%60));
+function hash(str){let h=2166136261;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;}
+function rng(seed){let a=seed>>>0;return()=>{a=(a+0x6D2B79F5)>>>0;let t=a;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296;};}
+function animNum(e,to,ms=700,suffix=''){if(!e)return;const from=+e.dataset.v||0;e.dataset.v=to;if(from===to||matchMedia('(prefers-reduced-motion:reduce)').matches){e.textContent=to+suffix;return;}const t0=performance.now();(function f(t){const p=Math.min(1,(t-t0)/ms),k=1-Math.pow(1-p,3);e.textContent=Math.round(from+(to-from)*k)+suffix;if(p<1)requestAnimationFrame(f);})(t0);}
+
+/* ---- Töne (Web Audio) & Haptik ---- */
+let AC=null;
+function ac(){try{if(!AC)AC=new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();}catch(e){AC=null;}return AC;}
+function tone(f,t0,d,type='sine',vol=.18,slide){const a=ac();if(!a)return;const o=a.createOscillator(),g=a.createGain(),t=a.currentTime+t0;o.type=type;o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(slide,t+d);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.015);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+d+.05);}
+const SND={
+ tap(){tone(520,0,.05,'triangle',.07);},
+ ok(){tone(659,0,.14,'sine',.2);tone(880,.09,.22,'sine',.2);tone(1319,.18,.25,'sine',.12);},
+ bad(){tone(220,0,.22,'sawtooth',.14,150);tone(165,.12,.3,'square',.09,110);},
+ done(){[523,659,784,1047,784,1047,1319].forEach((f,i)=>tone(f,i*.11,.26,'triangle',.2));tone(1568,.8,.5,'sine',.15);},
+ coin(){tone(988,0,.08,'square',.08);tone(1319,.07,.2,'square',.08);}
+};
+function sfx(n){if(!S.set.sound)return;try{SND[n]();}catch(e){}}
+function vib(p){if(S.set.haptic&&navigator.vibrate){try{navigator.vibrate(p);}catch(e){}}}
+
+/* ---- Maskottchen Modi (SVG) ---- */
+function modi(skin=0,mood='n',size=96,cls='modi'){
+ const c=(SKINS[skin]||SKINS[0]).c,cs=6.5,ox=6,oy=4;let o='';
+ for(let x=0;x<8;x++)for(let y=0;y<8;y++){const v=(x*7+y*13+x*y*3)%6;if(v===0)o+=`<rect x="${ox+x*cs}" y="${oy+y*cs}" width="${cs}" height="${cs}" fill="#fff" opacity=".16"/>`;else if(v===1)o+=`<rect x="${ox+x*cs}" y="${oy+y*cs}" width="${cs}" height="${cs}" fill="#000" opacity=".11"/>`;}
+ const cell=(x,y,col,w=1,h=1)=>`<rect x="${ox+x*cs}" y="${oy+y*cs}" width="${w*cs}" height="${h*cs}" fill="${col}"/>`;
+ const D='#17311a';let f=cell(1,1,D,2,2)+cell(5,1,D,2,2)+cell(3,3,D,2,1)+cell(2,4,D,4,2)+cell(2,6,D,1,2)+cell(5,6,D,1,2);
+ const px=(x,y,w,h,col,op)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${col}" opacity="${op}"/>`;
+ if(mood==='h')f+=px(ox+cs*1+1,oy+cs*1+1,3,3,'#fff',.9)+px(ox+cs*5+1,oy+cs*1+1,3,3,'#fff',.9)+px(ox,oy+cs*3,cs,cs,'#ff8fab',.75)+px(ox+cs*7,oy+cs*3,cs,cs,'#ff8fab',.75);
+ if(mood==='s')f+=px(ox+cs*6+1,oy+cs*3,3.5,cs,'#5ec8ff',1);
+ const dk=`<rect x="10" y="56" width="18" height="10" rx="2" fill="#000" opacity=".28"/><rect x="36" y="56" width="18" height="10" rx="2" fill="#000" opacity=".28"/><rect x="10" y="56" width="18" height="10" rx="2" fill="${c}"/><rect x="36" y="56" width="18" height="10" rx="2" fill="${c}"/><rect x="10" y="62" width="18" height="4" fill="#000" opacity=".18"/><rect x="36" y="62" width="18" height="4" fill="#000" opacity=".18"/>`;
+ return `<svg class="${cls}" width="${size}" height="${size*72/64}" viewBox="0 0 64 72" aria-hidden="true">${dk}<rect x="6" y="4" width="52" height="54" rx="5" fill="${c}"/><rect x="${ox}" y="${oy}" width="52" height="52" fill="${c}"/>${o}<rect x="6" y="4" width="52" height="54" rx="5" fill="none" stroke="#000" stroke-opacity=".28" stroke-width="2"/>${f}</svg>`;
+}
+
+/* ---- Syntax-Färbung ---- */
+const KW=new Set('public private protected static final void class interface extends implements return new import package if else for while true false null int long double float boolean char byte short var this super try catch throw throws enum switch case break default instanceof'.split(' '));
+function hl(src){
+ return String(src).split('\n').map(line=>{
+  if(/^\s*#/.test(line))return '<span class="tc">'+esc(line)+'</span>';
+  const re=/(\/\/.*)|("(?:\\.|[^"\\])*")|(@\w+)|(\b\d+(?:\.\d+)*[fFLd]?\b)|([A-Za-z_$][\w$]*)|([\s\S])/g;let m,o='';
+  while((m=re.exec(line))){
+   if(m[1])o+='<span class="tc">'+esc(m[1])+'</span>';
+   else if(m[2]){const key=/^\s*:/.test(line.slice(re.lastIndex));o+='<span class="'+(key?'tk':'ts')+'">'+esc(m[2])+'</span>';}
+   else if(m[3])o+='<span class="ta">'+esc(m[3])+'</span>';
+   else if(m[4])o+='<span class="tn">'+m[4]+'</span>';
+   else if(m[5]){const w=m[5];if(KW.has(w))o+='<span class="tw">'+w+'</span>';else if(/^[A-Z][A-Z0-9_]+$/.test(w))o+='<span class="tco">'+w+'</span>';else if(/^[A-Z]/.test(w))o+='<span class="tt">'+w+'</span>';else if(line[re.lastIndex]==='(')o+='<span class="tf">'+w+'</span>';else o+=w;}
+   else o+=esc(m[6]);
+  }
+  return o;}).join('\n');
+}
+const codeEl=(c,plain)=>{const p=el('pre','code'+(plain?' plain':''));p.innerHTML=plain?esc(c):hl(c);return p;};
+const miniCode=(c,plain)=>'<pre class="code mini'+(plain?' plain':'')+'">'+(plain?esc(c):hl(c))+'</pre>';
+
+/* ---- Eintippen: Kleinigkeiten verzeihen ---- */
+const norm=s=>String(s).toLowerCase().replace(/\s+/g,'').replace(/(.);+$/,'$1').replace(/["'`„“”]/g,'');
+function lev(a,b){const m=a.length,n=b.length;if(!m)return n;if(!n)return m;let p=Array.from({length:n+1},(_,i)=>i);for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c;}return p[n];}
+function typeOk(inp,acc){const n=norm(inp);if(!n)return false;return acc.some(x=>{const m=norm(x);return n===m||(m.length>=6&&lev(n,m)<=1);});}
+
+/* =====================================================================
+   AUFGABEN-RENDERER – jeder liefert {ready(), check()}
+   ===================================================================== */
+const R={};
+R.mc=(t,h,upd,L)=>{
+ let sel=-1;if(t.code)h.append(codeEl(t.code));
+ const order=shuffle(t.opts.map((o,i)=>i));
+ const btns=order.map(i=>{const b=el('button','opt',fmt(t.opts[i]));b.onclick=()=>{if(L())return;sel=i;btns.forEach(x=>x.classList.remove('sel'));b.classList.add('sel');sfx('tap');upd();};h.append(b);return b;});
+ return{ready:()=>sel>=0,check(){btns.forEach((b,k)=>{b.classList.remove('sel');if(order[k]===t.a)b.classList.add('ok');else if(order[k]===sel)b.classList.add('bad');});return{ok:sel===t.a,sol:fmt(t.opts[t.a])};}};
+};
+R.tf=(t,h,upd,L)=>{
+ let sel=null;h.append(el('div','stmt',fmt(t.s)));const row=el('div','tfrow');h.append(row);
+ const mk=(lbl,val)=>{const b=el('button','opt',(val?'✔ ':'✘ ')+lbl);b.onclick=()=>{if(L())return;sel=val;bs.forEach(x=>x.classList.remove('sel'));b.classList.add('sel');sfx('tap');upd();};row.append(b);return b;};
+ const bs=[mk('Wahr',true),mk('Falsch',false)];
+ return{ready:()=>sel!==null,check(){bs.forEach((b,i)=>{b.classList.remove('sel');const v=i===0;if(v===t.a)b.classList.add('ok');else if(v===sel)b.classList.add('bad');});return{ok:sel===t.a,sol:t.a?'Wahr':'Falsch'};}};
+};
+R.fill=(t,h,upd,L)=>{
+ const n=t.a.length,slots=Array(n).fill(-1);let k=0;
+ const pre=el('pre','code'+(t.plain?' plain':''));
+ const raw=t.code.replace(/___/g,'\u0001');
+ pre.innerHTML=(t.plain?esc(raw):hl(raw)).replace(/\u0001/g,()=>`<button class="blank" data-b="${k++}"></button>`);
+ h.append(pre);
+ const tray=el('div','chips');h.append(tray);
+ const ids=shuffle(t.chips.map((c,i)=>i));
+ const cEls=ids.map(i=>{const b=el('button','chip',esc(t.chips[i]));b.onclick=()=>{if(L())return;const s=slots.indexOf(-1);if(s<0)return;slots[s]=i;sfx('tap');draw();};tray.append(b);return b;});
+ const bl=$$('.blank',pre);
+ bl.forEach((b,bi)=>b.onclick=()=>{if(L())return;if(slots[bi]>=0){slots[bi]=-1;sfx('tap');draw();}});
+ function draw(){bl.forEach((b,bi)=>{b.textContent=slots[bi]>=0?t.chips[slots[bi]]:'';b.classList.toggle('full',slots[bi]>=0);});cEls.forEach((c,ci)=>c.classList.toggle('used',slots.includes(ids[ci])));upd();}
+ draw();
+ return{ready:()=>!slots.includes(-1),check(){let ok=true;bl.forEach((b,bi)=>{const g=t.chips[slots[bi]]===t.a[bi];if(!g)ok=false;b.classList.add(g?'ok':'bad');});let i=0;return{ok,sol:miniCode(t.code.replace(/___/g,()=>t.a[i++]),t.plain)};}};
+};
+R.order=(t,h,upd,L)=>{
+ const n=t.lines.length;let ans=[],bank=shuffle([...Array(n).keys()]);
+ if(bank.every((v,i)=>t.lines[v]===t.lines[i])&&n>1)bank.reverse();
+ const zone=el('div','ozone'),bk=el('div','obank');
+ h.append(el('div','lbl','Deine Reihenfolge'),zone,el('div','lbl','Zeilen zum Antippen'),bk);
+ const line=(li,pos)=>{const r=el('div','oline');r.innerHTML=(pos!=null?`<span class="num">${pos+1}</span>`:'')+`<span class="otxt">${hl(t.lines[li])||' '}</span>`+(pos!=null?'<span class="grip" title="Ziehen zum Sortieren">⠿</span>':'');return r;};
+ function draw(){
+  zone.innerHTML='';bk.innerHTML='';
+  ans.forEach((li,pos)=>{const r=line(li,pos);r.onclick=e=>{if(L()||e.target.classList.contains('grip'))return;ans.splice(pos,1);bank.push(li);sfx('tap');draw();};
+   const g=$('.grip',r);g.onpointerdown=e=>{if(L())return;e.preventDefault();const y0=e.clientY,hh=r.offsetHeight+8;g.setPointerCapture(e.pointerId);r.classList.add('drag');
+    const mv=ev=>{r.style.transform=`translateY(${ev.clientY-y0}px)`;};
+    const up=ev=>{g.removeEventListener('pointermove',mv);g.removeEventListener('pointerup',up);g.removeEventListener('pointercancel',up);const np=Math.max(0,Math.min(ans.length-1,pos+Math.round((ev.clientY-y0)/hh)));if(np!==pos){const [x]=ans.splice(pos,1);ans.splice(np,0,x);sfx('tap');}draw();};
+    g.addEventListener('pointermove',mv);g.addEventListener('pointerup',up);g.addEventListener('pointercancel',up);};
+   zone.append(r);});
+  bank.forEach(li=>{const r=line(li,null);r.onclick=()=>{if(L())return;bank.splice(bank.indexOf(li),1);ans.push(li);sfx('tap');draw();};bk.append(r);});
+  upd();
+ }
+ draw();
+ return{ready:()=>ans.length===n,check(){let ok=true;$$('.oline',zone).forEach((r,p)=>{const g=t.lines[ans[p]]===t.lines[p];if(!g)ok=false;r.classList.add(g?'ok':'bad');});return{ok,sol:miniCode(t.lines.join('\n'))};}};
+};
+R.bug=(t,h,upd,L)=>{
+ let sel=-1;const box=el('div','bugbox');h.append(box);
+ const bs=t.code.map((ln,i)=>{const b=el('button','bline',`<span class="ln">${i+1}</span><span class="otxt">${hl(ln)||' '}</span>`);b.onclick=()=>{if(L())return;sel=i;bs.forEach(x=>x.classList.remove('sel'));b.classList.add('sel');sfx('tap');upd();};box.append(b);return b;});
+ return{ready:()=>sel>=0,check(){bs.forEach((b,i)=>{b.classList.remove('sel');if(i===t.a)b.classList.add('ok');else if(i===sel)b.classList.add('bad');});return{ok:sel===t.a,sol:`Zeile ${t.a+1}: <code>${esc(t.code[t.a].trim())}</code>`};}};
+};
+R.match=(t,h,upd,L)=>{
+ const n=t.pairs.length;let sl=-1,sr=-1,mist=0;const done=new Set();
+ const cols=el('div','mcols'),cl=el('div','mcol'),cr=el('div','mcol');cols.append(cl,cr);h.append(cols);
+ const bl={},br={};
+ shuffle([...Array(n).keys()]).forEach(i=>{const b=el('button','mc',fmt(t.pairs[i][0]));b.onclick=()=>{if(L()||done.has(i))return;sl=sl===i?-1:i;try_();};cl.append(b);bl[i]=b;});
+ shuffle([...Array(n).keys()]).forEach(i=>{const b=el('button','mc',fmt(t.pairs[i][1]));b.onclick=()=>{if(L()||done.has(i))return;sr=sr===i?-1:i;try_();};cr.append(b);br[i]=b;});
+ function try_(){
+  sfx('tap');
+  if(sl>=0&&sr>=0){
+   if(sl===sr){const c='p'+(done.size%5);done.add(sl);[bl[sl],br[sl]].forEach(b=>{b.classList.remove('sel');b.classList.add('done',c);});sl=sr=-1;}
+   else{mist++;const a=bl[sl],b=br[sr];[a,b].forEach(x=>{x.classList.remove('sel');x.classList.add('wrong');});setTimeout(()=>[a,b].forEach(x=>x.classList.remove('wrong')),450);vib(40);sl=sr=-1;}
+  }
+  Object.keys(bl).forEach(i=>{if(!done.has(+i)){bl[i].classList.toggle('sel',sl===+i);br[i].classList.toggle('sel',sr===+i);}});
+  upd();
+ }
+ return{ready:()=>done.size===n,check(){const ok=mist<=1;return{ok,sol:t.pairs.map(p=>`• ${fmt(p[0])} → ${fmt(p[1])}`).join('<br>'),note:ok&&mist?'Fast perfekt – ein Fehlversuch ist erlaubt.':''};}};
+};
+R.type=(t,h,upd,L)=>{
+ if(t.code)h.append(codeEl(t.code));
+ const inp=el('input','tin');inp.type='text';inp.placeholder=t.ph||'Deine Antwort …';inp.autocomplete='off';inp.autocapitalize='off';inp.spellcheck=false;inp.setAttribute('autocorrect','off');
+ inp.oninput=upd;h.append(inp);if(t.hint)h.append(el('div','hint','💡 '+fmt(t.hint)));
+ setTimeout(()=>{try{if(!matchMedia('(pointer:coarse)').matches)inp.focus();}catch(e){}},50);
+ return{ready:()=>inp.value.trim().length>0,check(){const ok=typeOk(inp.value,t.a);inp.classList.add(ok?'ok':'bad');inp.readOnly=true;return{ok,sol:'<code>'+esc(t.a[0])+'</code>'};}};
+};
+R.task=(t,h,upd,L)=>{
+ const box=el('div','itask');box.append(el('div','ihead','🖥️ Praxisaufgabe – jetzt in IntelliJ'));
+ const on=t.steps.map(()=>false);
+ const steps=t.steps.map((s,i)=>{const b=el('button','step',`<span class="bx">✓</span><span>${fmt(s)}</span>`);b.onclick=()=>{if(L())return;on[i]=!on[i];b.classList.toggle('on',on[i]);sfx('tap');upd();};box.append(b);return b;});
+ h.append(box);
+ h.append(el('div','lbl','Kontrollfrage'),el('div','qt',fmt(t.cq)));
+ const inp=el('input','tin');inp.type='text';inp.placeholder=t.ph||'Deine Antwort …';inp.autocomplete='off';inp.autocapitalize='off';inp.spellcheck=false;inp.oninput=upd;h.append(inp);
+ h.append(el('div','hint','Hake zuerst alle Schritte ab. Dann trägst du ein, was du bei dir gesehen hast.'));
+ return{ready:()=>on.every(Boolean)&&inp.value.trim().length>0,check(){const v=inp.value.trim();const ok=t.re.some(r=>new RegExp(r,'i').test(v));inp.classList.add(ok?'ok':'bad');inp.readOnly=true;return{ok,sol:fmt(t.exp)};}};
+};
+
+/* =====================================================================
+   SPIELLOGIK: Tag, Streak, Herzen, XP, Quests, Liga, Erfolge
+   ===================================================================== */
+function ensureDay(){const t=today();if(S.q.d!==t)S.q={d:t,xp:0,les:0,ok:0,perf:0,combo:0,claimed:{},goalPaid:false};}
+function todayXp(){return S.hist[today()]||0;}
+function regen(){
+ if(S.hearts>=HMAX){const ch=S.hearts!==HMAX||S.hAt;S.hearts=HMAX;S.hAt=0;return ch;}
+ if(!S.hAt){S.hAt=Date.now();return true;}
+ const n=Math.floor((Date.now()-S.hAt)/HINT);
+ if(n>0){S.hearts=Math.min(HMAX,S.hearts+n);S.hAt=S.hearts>=HMAX?0:S.hAt+n*HINT;return true;}
+ return false;
+}
+function loseHeart(){if(S.hearts>=HMAX)S.hAt=Date.now();S.hearts=Math.max(0,S.hearts-1);}
+function streakCheck(){
+ if(!S.lastDay||!S.streak)return;
+ const g=dayDiff(S.lastDay,today());
+ if(g>=2){const need=g-1;if(S.freezes>=need){S.freezes-=need;const y=new Date();y.setDate(y.getDate()-1);S.lastDay=dkey(y);}else S.streak=0;}
+}
+function touchStreak(){
+ const t=today();if(S.lastDay===t)return false;
+ if(!S.lastDay||!S.streak)S.streak=1;
+ else{const g=dayDiff(S.lastDay,t);if(g===1)S.streak++;else if(g>1){const need=g-1;if(S.freezes>=need){S.freezes-=need;S.streak++;}else S.streak=1;}}
+ S.lastDay=t;S.best=Math.max(S.best,S.streak);return true;
+}
+function addXp(n){ensureDay();S.xp+=n;S.hist[today()]=todayXp()+n;S.q.xp+=n;S.lg.wxp+=n;}
+function dailyQuests(){const d=Math.floor(new Date().setHours(12,0,0,0)/864e5);return[0,2,4].map(o=>QPOOL[(d+o)%QPOOL.length]);}
+function checkAch(){const out=[];ACH.forEach(a=>{if(!S.ach[a.id]&&a.f(S)){S.ach[a.id]=today();out.push(a);}});return out;}
+
+/* Liga */
+function botList(week,tier,days){
+ const r=rng(hash(week+':'+tier)),pool=BOTS.slice();
+ for(let i=pool.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]];}
+ return pool.slice(0,9).map(n=>{const rate=(6+tier*6)*(.25+r()*1.9),noise=.85+.3*r(),skin=Math.floor(r()*SKINS.length);return{n,skin,xp:Math.floor(rate*days*noise)};});
+}
+function standings(week=dkey(weekStart()),days){
+ if(days==null)days=Math.min(7,(Date.now()-weekStart().getTime())/864e5);
+ const l=botList(week,S.lg.tier,days);l.push({n:S.name||'Du',skin:S.skin,xp:S.lg.wxp,me:true});
+ return l.sort((a,b)=>b.xp-a.xp||(a.me?-1:1));
+}
+function weekCheck(){
+ const w=dkey(weekStart());
+ if(S.lg.week&&S.lg.week!==w){
+  const list=botList(S.lg.week,S.lg.tier,7);list.push({me:true,xp:S.lg.wxp,n:''});list.sort((a,b)=>b.xp-a.xp||(a.me?-1:1));
+  const rank=list.findIndex(x=>x.me)+1,from=S.lg.tier;let to=from;
+  if(S.lg.wxp>0){if(rank<=3&&from<TIERS.length-1)to=from+1;else if(rank>=8&&from>0)to=from-1;}
+  S.lg.pend={rank,from,to,xp:S.lg.wxp};S.lg.tier=to;S.lg.wxp=0;
+ }
+ S.lg.week=w;
+}
+
+/* =====================================================================
+   UI-GRUNDLAGEN: Layer, Sheets, Modal, Toast, Konfetti, Thema
+   ===================================================================== */
+const LAYER=()=>$('#layer');
+function applyTheme(){const dark=S.set.dark===null?(window.matchMedia&&matchMedia('(prefers-color-scheme:dark)').matches):S.set.dark;document.documentElement.dataset.theme=dark?'dark':'light';const m=$('meta[name=theme-color]');if(m)m.content=dark?'#121c20':'#58b83f';}
+function closeSheets(){$$('.scrim:not(.hi),.sheet').forEach(e=>e.remove());}
+function openSheet(html,mount){
+ closeSheets();const sc=el('div','scrim'),sh=el('div','sheet',html);sc.onclick=closeSheets;LAYER().append(sc,sh);if(mount)mount(sh);return sh;
+}
+function modal(html,mount){
+ const sc=el('div','scrim hi'),m=el('div','modal',html);const close=()=>{sc.remove();m.remove();};LAYER().append(sc,m);if(mount)mount(m,close);return close;
+}
+function confirmBox(title,text,okLabel,cancelLabel,onOk,danger){
+ modal(`<h2>${esc(title)}</h2><p>${esc(text)}</p><div class="row"><button class="btn ${danger?'red':''}" data-ok>${esc(okLabel)}</button><button class="btn ghost" data-no>${esc(cancelLabel)}</button></div>`,(m,close)=>{$('[data-ok]',m).onclick=()=>{close();onOk();};$('[data-no]',m).onclick=close;});
+}
+let toastQ=Promise.resolve();
+function toast(ic,title,sub){
+ toastQ=toastQ.then(()=>new Promise(res=>{const t=el('div','toast',`<span class="ti">${ic}</span><div><b>${esc(title)}</b>${esc(sub||'')}</div>`);$('#app').append(t);setTimeout(()=>{t.style.transition='transform .3s,opacity .3s';t.style.transform='translateY(-120%)';t.style.opacity='0';setTimeout(()=>{t.remove();res();},300);},2600);}));
+}
+function confetti(){
+ const old=$('#conf');if(old)old.remove();
+ const app=$('#app'),cv=el('canvas');cv.id='conf';const W=cv.width=app.clientWidth,H=cv.height=app.clientHeight;app.append(cv);
+ const cx=cv.getContext('2d'),cols=['#58b83f','#ffc800','#1cb0f6','#ff4b4b','#a560e8','#ff9600'];
+ const P=Array.from({length:140},()=>({x:W/2+(Math.random()-.5)*80,y:H*.35,vx:(Math.random()-.5)*14,vy:-Math.random()*14-4,s:5+Math.random()*7,c:pick(cols),r:Math.random()*6,vr:(Math.random()-.5)*.4}));
+ const t0=performance.now();
+ (function f(t){const e=t-t0;cx.clearRect(0,0,W,H);P.forEach(p=>{p.vy+=.35;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.globalAlpha=Math.max(0,1-e/3200);cx.fillRect(-p.s/2,-p.s/3,p.s,p.s*.6);cx.restore();});if(e<3300)requestAnimationFrame(f);else cv.remove();})(t0);
+}
+function ring(p,sz=54,w=7,col='#ffc800'){const r=(sz-w)/2,c=2*Math.PI*r;return`<svg width="${sz}" height="${sz}" viewBox="0 0 ${sz} ${sz}"><circle cx="${sz/2}" cy="${sz/2}" r="${r}" fill="none" stroke="var(--line)" stroke-width="${w}"/><circle cx="${sz/2}" cy="${sz/2}" r="${r}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-Math.min(1,p))}" transform="rotate(-90 ${sz/2} ${sz/2})" style="transition:stroke-dashoffset .8s"/></svg>`;}
+function weekDots(){const ws=weekStart(),t=today();return`<div class="wk">`+['Mo','Di','Mi','Do','Fr','Sa','So'].map((d,i)=>{const x=new Date(ws);x.setDate(x.getDate()+i);const k=dkey(x);return`<div>${d}<i class="${(S.hist[k]>0?'on ':'')+(k===t?'today':'')}">${S.hist[k]>0?'✓':''}</i></div>`;}).join('')+`</div>`;}
+
+/* =====================================================================
+   OBERE LEISTE & NAVIGATION
+   ===================================================================== */
+let TAB='home';
+function buildTop(){
+ $('#top').innerHTML=`<button class="pill fl" id="pFl"><span class="ic" id="iFl">🔥</span><span id="vFl">0</span></button>
+ <button class="pill gm" id="pGm"><span class="ic">💎</span><span id="vGm">0</span></button>
+ <button class="pill ht" id="pHt"><span class="ic" id="iHt">❤️</span><span id="vHt">5</span><span class="t" id="tHt"></span></button>
+ <button class="pill xp" id="pXp"><span class="ic">⚡</span><span id="vXp">0</span></button>`;
+ $('#pFl').onclick=streakSheet;$('#pGm').onclick=shopSheet;$('#pHt').onclick=shopSheet;$('#pXp').onclick=questSheet;
+ ['vFl','vGm','vHt','vXp'].forEach(i=>$('#'+i).dataset.v=0);
+}
+function updTop(){
+ ensureDay();
+ const fl=$('#pFl');if(!fl)return;
+ const lit=S.lastDay===today();fl.classList.toggle('cold',!lit||!S.streak);
+ $('#iFl').style.fontSize=(21+Math.min(12,Math.floor(S.streak/2)*2))+'px';
+ animNum($('#vFl'),S.streak,600);animNum($('#vGm'),S.gems,700);animNum($('#vHt'),S.hearts,300);animNum($('#vXp'),S.xp,800);
+ $('#tHt').textContent=S.hearts<HMAX&&S.hAt?mmss(Math.max(0,(HINT-(Date.now()-S.hAt))/1000)):'';
+}
+function buildNav(){
+ const tabs=[['home','Lernen','📖'],['practice','Übungen','🏋️'],['league','Rangliste','🏆'],['profile','Profil','👤']];
+ const n=$('#nav');n.innerHTML='';
+ tabs.forEach(([id,l,ic])=>{const b=el('button','',`<span class="ni">${ic}</span>${l}`);b.dataset.t=id;b.onclick=()=>{sfx('tap');go(id);};n.append(b);});
+}
+function go(t){
+ TAB=t;$$('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
+ closeSheets();
+ ({home:renderHome,practice:renderPractice,league:renderLeague,profile:renderProfile})[t]();
+ if(t!=='home')$('#main').scrollTop=0;
+}
+
+/* =====================================================================
+   LERNPFAD
+   ===================================================================== */
+const OFF=[0,44,68,44,0,-44,-68,-44];
+function firstOpen(){const i=LESSONS.findIndex(l=>!(S.prog[l.id]&&S.prog[l.id].done));return i<0?LESSONS.length:i;}
+const isDone=l=>!!(S.prog[l.id]&&S.prog[l.id].done);
+const unlocked=l=>l.idx===0||isDone(LESSONS[l.idx-1]);
+function renderHome(){
+ const m=$('#main');m.innerHTML='';const w=el('div');
+ const gp=todayXp()/S.goal;
+ const gc=el('div','dgoal',`<div>${ring(gp)}</div><div class="tx"><b>Tagesziel: ${Math.min(todayXp(),S.goal)}/${S.goal} XP</b><span>${gp>=1?'Geschafft! 🎉':'Noch '+(S.goal-todayXp())+' XP bis zum Ziel'}</span></div><span style="font-size:26px">🎁</span>`);
+ gc.onclick=questSheet;w.append(gc);
+ const cur=firstOpen();let curEl=null;
+ COURSE.forEach((c,ci)=>{
+  const done=c.lessons.filter(isDone).length,allStar=c.lessons.every(l=>S.prog[l.id]&&S.prog[l.id].stars===3);
+  const b=el('div','chap',`<div class="ct"><small>Kapitel ${ci+1}</small><h2>${esc(c.title)}</h2><p>${esc(c.sub)}</p></div><div class="crown">${allStar?'👑':done+'/'+c.lessons.length}</div>`);
+  b.style.setProperty('--cc',c.c);b.style.setProperty('--cd',c.d);if(c.tc)b.style.color=c.tc;w.append(b);
+  c.lessons.forEach(l=>{
+   const x=OFF[l.idx%8],d=isDone(l),open=unlocked(l),isCur=l.idx===cur;
+   const row=el('div','lrow'),wrap=el('div','nwrap');wrap.style.transform=`translateX(${x}px)`;
+   const nb=el('button','node'+(d?' done':open?'':' lock')+(isCur?' cur':''),d?l.icon:open?l.icon:'🔒');
+   if(d||open){nb.style.setProperty('--nc',d?'':c.c);nb.style.setProperty('--nd',d?'':c.d);if(d){nb.style.removeProperty('--nc');nb.style.removeProperty('--nd');}}nb.setAttribute('aria-label',l.title);
+   if(d){const st=S.prog[l.id].stars||1;nb.insertAdjacentHTML('beforeend','<span class="chk">✓</span>');wrap.append(nb,el('div','stars','<span style="color:#ffc800">'+'★'.repeat(st)+'</span><span style="color:#cfd3cc">'+'★'.repeat(3-st)+'</span>'));}
+   else wrap.append(nb);
+   if(isCur)wrap.append(el('div','starb','START'));
+   nb.onclick=()=>{sfx('tap');lessonSheet(l);};
+   row.append(wrap);
+   if(isCur){curEl=row;row.style.marginTop='58px';const side=x>0?'l':'r';const ms=el('div','mascot '+side,'<div class="say" style="pointer-events:none">'+esc(S.streak>=3?'🔥 '+S.streak+' Tage am Stück – weiter so!':SAY[0])+'</div>'+modi(S.skin,'n',84));
+    ms.style[side==='l'?'left':'right']='calc(50% - 172px)';ms.onclick=e=>{e.stopPropagation();const sy=$('.say',ms);sy.textContent=pick(SAY);sy.style.animation='none';sy.offsetWidth;sy.style.animation='';sfx('tap');};row.append(ms);}
+   w.append(row);
+  });
+ });
+ if(cur>=LESSONS.length){const e=el('div','empty','<div style="font-size:48px">🏆</div><b>Alles geschafft!</b><br>Du hast alle Kapitel abgeschlossen. Wiederhole mit dem Tab „Übungen“, was du gelernt hast.');w.append(e);}
+ w.append(el('div','endspace'));m.append(w);
+ if(curEl)setTimeout(()=>{const top=curEl.offsetTop-m.clientHeight/2+70;m.scrollTo({top:Math.max(0,top),behavior:'auto'});},30);
+}
+function lessonSheet(l){
+ const c=COURSE[l.ci],open=unlocked(l),p=S.prog[l.id],st=p?p.stars:0;
+ openSheet(`<div style="font-size:12px;letter-spacing:1px;text-transform:uppercase;font-weight:900;color:${c.d}">Kapitel ${l.ci+1} · Lektion ${l.li+1}</div>
+ <h2 style="margin-top:2px">${l.icon} ${esc(l.title)}</h2><div class="sub">${esc(l.desc)}</div>
+ <div class="row2" style="margin-bottom:16px;font-size:14px;color:var(--mut)"><span>📝 ${l.tasks.length} Aufgaben</span><span>⏱️ ca. 5 Min.</span>${p?`<span style="color:#ffc800;font-size:18px">${'★'.repeat(st)}<span style="color:var(--line)">${'★'.repeat(3-st)}</span></span>`:''}</div>
+ ${open?'':'<div class="chkn" style="border-color:var(--line);background:var(--bg2)">🔒 Schließe zuerst die vorherige Lektion ab.</div>'}
+ <button class="btn" id="go" ${open?'':'disabled'}>${p?'Nochmal üben':'Starten'}</button>`,sh=>{$('#go',sh).onclick=()=>beginLesson(l);});
+}
+function beginLesson(l){
+ closeSheets();ac();regen();
+ const o={mode:'lesson',lesson:l,tasks:l.tasks,title:l.title};
+ if(S.hearts<=0)noHearts(null,()=>startSession(o),()=>startSession(Object.assign({noHearts:true},o)),'Ohne Herzen üben');
+ else startSession(o);
+}
+
+/* =====================================================================
+   LEKTIONS-SITZUNG
+   ===================================================================== */
+let SES=null;
+function startSession(o){
+ closeSheets();const old=$('#les');if(old)old.remove();
+ SES={mode:o.mode,lesson:o.lesson||null,all:o.tasks,queue:o.tasks.map(t=>({t,retry:false})),total:o.tasks.length,done:0,first:0,combo:0,xp:0,t0:Date.now(),noHearts:!!o.noHearts||o.mode!=='lesson',forced:!!o.noHearts,cur:null,answered:false,lost:false,title:o.title||''};
+ const ov=el('div','ov');ov.id='les';
+ ov.innerHTML=`<div class="lhead"><button class="xbtn" id="lx" aria-label="Abbrechen">✕</button><div class="pbar"><i id="lp"></i></div><div class="lh" id="lh"></div></div>
+ <div class="lbody" id="lb"></div><div class="lfoot"><button class="btn" id="lchk" disabled>Prüfen</button></div><div class="fb" id="fb"></div>`;
+ LAYER().append(ov);
+ $('#lx').onclick=()=>confirmBox('Lektion beenden?','Dein Fortschritt in dieser Lektion geht verloren.','Beenden','Weiterlernen',closeLesson,true);
+ $('#lchk').onclick=check;
+ updLH();nextTask();
+}
+function updLH(){const h=$('#lh');if(h)h.textContent=SES.noHearts?'∞':'❤ '+S.hearts;}
+function updProg(){$('#lp').style.width=(SES.done/SES.total*100)+'%';}
+function upd(){const b=$('#lchk');if(b&&SES&&SES.r)b.disabled=SES.answered||!SES.r.ready();}
+function nextTask(){
+ SES.answered=false;$('#fb').classList.remove('show');
+ if(!SES.queue.length)return finish();
+ const it=SES.cur=SES.queue.shift(),t=it.t,lb=$('#lb');
+ lb.innerHTML='';lb.classList.remove('lock');lb.scrollTop=0;
+ lb.append(el('span','tag',LBL[t.t]+(it.retry?' · Nochmal':'')),el('div','qt',fmt(t.q)));
+ if(t.chk)lb.append(el('div','chkn','⚠️ <b>Bitte in der Fabric-Doku prüfen</b> – bei Details dieser Aufgabe für Minecraft 26.4 bin ich nicht sicher. Prüfe sie, bevor du sie übernimmst.'));
+ const host=el('div','tbody');lb.append(host);
+ const cb=SES.combo>=3?el('div','combo','🔥 '+SES.combo+' in Folge!'):null;if(cb)lb.append(cb);
+ SES.r=R[t.t](t,host,upd,()=>lb.classList.contains('lock'));
+ const b=$('#lchk');b.textContent='Prüfen';upd();
+}
+function check(){
+ if(!SES||SES.answered||!SES.r.ready())return;
+ SES.answered=true;const it=SES.cur,t=it.t;$('#lb').classList.add('lock');
+ const res=SES.r.check(),ok=res.ok;
+ S.stats.tot++;
+ if(ok){
+  S.stats.ok++;ensureDay();S.q.ok++;SES.combo++;S.stats.combo=Math.max(S.stats.combo,SES.combo);S.q.combo=Math.max(S.q.combo,SES.combo);
+  SES.done++;if(!it.retry)SES.first++;SES.xp+=(!it.retry&&SES.mode==='lesson')?2:1;delete S.weak[t.id];
+  sfx('ok');vib(18);
+ }else{
+  SES.combo=0;S.weak[t.id]=1;SES.queue.push({t,retry:true});
+  if(!SES.noHearts){loseHeart();SES.lost=true;const lh=$('#lh');if(lh){lh.classList.remove('hit');lh.offsetWidth;lh.classList.add('hit');}}
+  sfx('bad');vib([70,40,70]);
+ }
+ updLH();updProg();updTop();save();
+ const fb=$('#fb');fb.className='fb '+(ok?'ok':'bad');
+ fb.innerHTML=`<div class="h"><span class="bi">${ok?'✔':'✖'}</span><span>${ok?pick(PRAISE):pick(MISS)}</span>${ok&&SES.combo>=3?`<span class="cmb">🔥 ${SES.combo} in Folge!</span>`:''}</div>
+ <div class="sol">${ok?'':`<b class="s">Richtige Lösung:</b>${res.sol}`}${res.note?`<div>${esc(res.note)}</div>`:''}<div class="why"><b class="s">${ok?'Zur Erinnerung:':'Warum?'}</b>${fmt(t.why)}</div>${t.chk?'<div class="why">⚠️ <b>Bitte in der Fabric-Doku prüfen.</b></div>':''}</div>
+ <button class="btn" id="fbn">Weiter</button>`;
+ void fb.offsetWidth;fb.classList.add('show');$('#fbn').onclick=cont;
+ const b=$('#lchk');b.disabled=true;
+ setTimeout(()=>{const f=$('#fbn');if(f)f.focus({preventScroll:true});},350);
+}
+function cont(){
+ if(!SES||!SES.answered)return;
+ if(SES.lost&&S.hearts<=0&&!SES.noHearts){SES.lost=false;$('#fb').classList.remove('show');
+  noHearts(()=>{SES.answered=false;nextTask();},()=>startSession({mode:SES.mode,lesson:SES.lesson,tasks:SES.all,title:SES.title,noHearts:true}),null,'Lektion neu starten');return;}
+ SES.lost=false;nextTask();
+}
+function noHearts(onRefill,onRestart,onExit,restartLabel){
+ const ov=el('div','ov');ov.style.zIndex=35;
+ const left=S.hAt?mmss(Math.max(0,(HINT-(Date.now()-S.hAt))/1000)):'';
+ ov.innerHTML=`<div class="center">${modi(S.skin,'s',130)}<h1>Keine Herzen mehr</h1><p>Herzen füllen sich über die Zeit wieder auf${left?' – das nächste in <b>'+left+'</b>':''}. Du kannst auch Gems einsetzen.</p>
+ <div style="width:100%;display:flex;flex-direction:column;gap:12px;margin-top:10px"><button class="btn blue" id="nhR">Mit Gems auffüllen · ${HEART_COST} 💎</button><button class="btn ghost" id="nhS">${esc(restartLabel||'Lektion neu starten')}</button><button class="link" id="nhX">Beenden</button></div>
+ <p style="font-size:13px">Du hast ${S.gems} 💎 · Der Neustart läuft ohne Herzverlust, aber ohne Sterne.</p></div>`;
+ LAYER().append(ov);
+ const R_=$('#nhR',ov);R_.disabled=S.gems<HEART_COST;
+ R_.onclick=()=>{if(S.gems<HEART_COST)return;S.gems-=HEART_COST;S.hearts=HMAX;S.hAt=0;S.stats.bought++;sfx('coin');save();updTop();ov.remove();if(onRefill)onRefill();else onRestart&&onRestart();};
+ $('#nhS',ov).onclick=()=>{ov.remove();onRestart&&onRestart();};
+ $('#nhX',ov).onclick=()=>{ov.remove();closeLesson();};
+}
+function closeLesson(){const o=$('#les');if(o)o.remove();const c=$('#conf');if(c)c.remove();SES=null;go(TAB);updTop();}
+
+function finish(){
+ const s=SES,secs=Math.round((Date.now()-s.t0)/1000),acc=Math.round(s.first/s.total*100),perfect=s.first===s.total;
+ if(s.mode==='placement'){
+  const pass=s.first>=4;if(pass)COURSE[0].lessons.forEach(l=>{if(!isDone(l))S.prog[l.id]={done:true,stars:1,n:0};});
+  S.onboarded=true;save();return showResult({placement:true,pass,acc,secs,first:s.first,total:s.total});
+ }
+ const les=s.mode==='lesson',pf=perfect&&les&&!s.forced;
+ const xp=s.xp+(les?4:2)+(pf?4:0);let gems=(les?4:2)+(pf?4:0);
+ const before=todayXp();ensureDay();addXp(xp);
+ if(before<S.goal&&todayXp()>=S.goal&&!S.q.goalPaid){S.q.goalPaid=true;gems+=5;}
+ S.gems+=gems;S.stats.les++;S.q.les++;S.stats.secs+=secs;if(pf){S.stats.perf++;S.q.perf++;}
+ if(les&&s.lesson){const p=S.prog[s.lesson.id]||{};const st=s.forced?1:perfect?3:acc>=75?2:1;S.prog[s.lesson.id]={done:true,stars:Math.max(p.stars||0,st),n:(p.n||0)+1};}
+ const up=touchStreak();
+ const goalHit=before<S.goal&&todayXp()>=S.goal;
+ const newAch=checkAch();
+ save();updTop();
+ showResult({xp,gems,acc,secs,perfect:pf,up,goalHit,newAch,mode:s.mode});
+}
+function showResult(r){
+ const ov=$('#les');$('#fb').classList.remove('show');
+ if(r.placement){
+  ov.innerHTML=`<div class="res">${modi(S.skin,r.pass?'h':'n',130)}<h1>${r.pass?'Stark! Du kennst die Grundlagen':'Kein Problem!'}</h1>
+  <div class="sub">${r.first} von ${r.total} richtig. ${r.pass?'Kapitel 1 ist freigeschaltet und abgehakt – du startest direkt bei Kapitel 2.':'Wir beginnen ganz in Ruhe bei Kapitel 1. Dort lernst du alles Schritt für Schritt.'}</div></div>
+  <div class="rfoot"><button class="btn" id="rn">Weiter</button></div>`;
+  $('#rn').onclick=closeLesson;if(r.pass){sfx('done');confetti();vib([40,60,40]);}else sfx('ok');return;
+ }
+ const wk=weekDots();
+ ov.innerHTML=`<div class="res">${modi(S.skin,'h',120)}<h1>${r.mode==='lesson'?'Lektion geschafft!':'Übung geschafft!'}</h1>
+ <div class="sub">${r.perfect?'Fehlerfrei – das ist Spitzenklasse! 💎':'Gut gemacht, wieder ein Stück weiter!'}</div>
+ <div class="stats"><div class="stat" style="border-color:var(--gold)"><div class="sl" style="background:var(--gold)">Gesamt-XP</div><div class="sv" style="color:var(--goldd)">⚡ <span id="rX">0</span></div></div>
+ <div class="stat" style="border-color:var(--g)"><div class="sl" style="background:var(--g)">Genauigkeit</div><div class="sv" style="color:var(--gd)">🎯 <span id="rA">0</span></div></div>
+ <div class="stat" style="border-color:var(--blue)"><div class="sl" style="background:var(--blue)">Zeit</div><div class="sv" style="color:var(--blued)">⏱️ ${mmss(r.secs)}</div></div></div>
+ <div class="rbox">💎 <b>+${r.gems} Gems</b>${r.goalHit?' · 🎉 <b>Tagesziel erreicht!</b> (+5 💎 inklusive)':''}</div>
+ <div class="rbox fire"><div class="big">🔥</div><div class="num">${S.streak} ${S.streak===1?'Tag':'Tage'} Streak</div><div style="color:var(--mut);font-size:14px">${r.up?'Streak verlängert! Komm morgen wieder.':'Heute schon dabei – weiter so!'}</div>${wk}</div></div>
+ <div class="rfoot"><button class="btn" id="rn">Weiter</button></div>`;
+ animNum($('#rX'),r.xp,1100);animNum($('#rA'),r.acc,1000,'%');
+ $('#rn').onclick=()=>{closeLesson();(r.newAch||[]).forEach(a=>toast(a.ic,'Neues Abzeichen: '+a.n,a.d));afterLoad();};
+ sfx('done');confetti();vib([60,40,60,40,120]);
+}
+
+/* =====================================================================
+   SHOP, STREAK, QUESTS
+   ===================================================================== */
+function shopSheet(){
+ regen();const full=S.hearts>=HMAX;
+ openSheet(`<h2>Shop</h2><div class="sub">Du hast <b>${S.gems} 💎</b> · Herzen: ${S.hearts}/${HMAX}${S.hAt&&!full?' (nächstes in '+mmss(Math.max(0,(HINT-(Date.now()-S.hAt))/1000))+')':''}</div>
+ <div class="shopi"><span class="si">❤️</span><div class="st"><b>Herzen auffüllen</b><small>Alle ${HMAX} Herzen sofort zurück</small></div><button class="btn red" id="bH" ${full||S.gems<HEART_COST?'disabled':''}>${HEART_COST} 💎</button></div>
+ <div class="shopi"><span class="si">🧊</span><div class="st"><b>Streak-Freeze</b><small>Rettet deinen Streak, wenn du einen Tag aussetzt (${S.freezes}/${FREEZE_MAX})</small></div><button class="btn blue" id="bF" ${S.freezes>=FREEZE_MAX||S.gems<FREEZE_COST?'disabled':''}>${FREEZE_COST} 💎</button></div>
+ <div class="sub" style="margin:8px 0 0">Gems verdienst du mit Lektionen, Quests und Tagesziel.</div>`,sh=>{
+  $('#bH',sh).onclick=()=>{S.gems-=HEART_COST;S.hearts=HMAX;S.hAt=0;S.stats.bought++;sfx('coin');save();updTop();shopSheet();};
+  $('#bF',sh).onclick=()=>{S.gems-=FREEZE_COST;S.freezes++;S.stats.bought++;sfx('coin');const a=checkAch();save();updTop();shopSheet();a.forEach(x=>toast(x.ic,'Neues Abzeichen: '+x.n,x.d));};
+ });
+}
+function streakSheet(){
+ openSheet(`<div style="text-align:center"><div style="font-size:64px;animation:flame 1.2s infinite;display:inline-block">🔥</div><h2>${S.streak} ${S.streak===1?'Tag':'Tage'} Streak</h2><div class="sub">Lerne jeden Tag mindestens eine Lektion, um deinen Streak zu behalten. Bester Streak: ${S.best}</div></div>
+ <div class="rbox">${weekDots()}</div><div class="rbox">🧊 Streak-Freeze: <b>${S.freezes}/${FREEZE_MAX}</b><div style="color:var(--mut);font-size:13px;margin-top:2px">Wird automatisch eingesetzt, wenn du einen Tag verpasst.</div></div>
+ <button class="btn blue" id="sh">Zum Shop</button>`,sh=>{$('#sh',sh).onclick=shopSheet;});
+}
+function questSheet(){
+ ensureDay();const qs=dailyQuests(),gp=todayXp()/S.goal;
+ let h=`<h2>Tagesziel & Quests</h2><div class="sub">Erledige Quests und hol dir Gems.</div>
+ <div class="rbox row2" style="gap:14px">${ring(gp,64,9)}<div style="flex:1;text-align:left"><b style="font-size:17px">${Math.min(todayXp(),S.goal)}/${S.goal} XP</b><div style="color:var(--mut);font-size:13px">Tagesziel – ${gp>=1?'erreicht! 🎉':'noch '+(S.goal-todayXp())+' XP'}</div></div></div>`;
+ qs.forEach(q=>{const v=Math.min(q.n,S.q[q.k]||0),done=v>=q.n,cl=S.q.claimed[q.id];
+  h+=`<div class="qrow"><span class="qi">${q.ic}</span><div class="qt2"><b>${q.t}</b><div class="qbar"><i style="width:${v/q.n*100}%"></i><span>${v}/${q.n}</span></div></div>${cl?'<span style="color:var(--g);font-size:22px">✔</span>':`<button class="btn gold sm" data-q="${q.id}" ${done?'':'disabled'}>${q.g} 💎</button>`}</div>`;});
+ openSheet(h,sh=>{$$('[data-q]',sh).forEach(b=>b.onclick=()=>{const q=QPOOL.find(x=>x.id===b.dataset.q);S.q.claimed[q.id]=1;S.gems+=q.g;sfx('coin');vib(30);const a=checkAch();save();updTop();questSheet();a.forEach(x=>toast(x.ic,'Neues Abzeichen: '+x.n,x.d));});});
+}
+
+/* =====================================================================
+   ÜBUNGEN (Wiederholung)
+   ===================================================================== */
+function learnedTasks(){const a=[];LESSONS.forEach(l=>{if(isDone(l))l.tasks.forEach(t=>a.push(t));});return a;}
+function practiceTasks(onlyWeak){
+ const pool=learnedTasks(),weak=shuffle(pool.filter(t=>S.weak[t.id])),rest=shuffle(pool.filter(t=>!S.weak[t.id]));
+ return shuffle(onlyWeak?weak.slice(0,8):weak.slice(0,3).concat(rest).slice(0,8));
+}
+function renderPractice(){
+ const m=$('#main'),pool=learnedTasks(),weak=pool.filter(t=>S.weak[t.id]).length;
+ let h=`<div class="pad"><div class="ph"><div><h1>Übung macht den Meister</h1><p>Wiederhole zufällige Aufgaben aus deinen Kapiteln.</p></div></div>`;
+ if(!pool.length)h+=`<div class="empty">${modi(S.skin,'n',110)}<br><br><b>Noch nichts zu wiederholen</b><br>Schließe zuerst eine Lektion ab – dann findest du hier Aufgaben zum Üben.</div>`;
+ else{
+  h+=`<div class="card" style="text-align:center">${modi(S.skin,'h',90)}<h3 style="margin-top:6px">Gemischte Wiederholung</h3><p style="color:var(--mut);font-size:14px;margin-bottom:14px">8 zufällige Fragen aus allen gelernten Kapiteln. Schwache Stellen kommen bevorzugt dran.</p><button class="btn" id="pp">Üben starten</button></div>`;
+  h+=weak?`<div class="card"><h3>🎯 Schwache Stellen: ${weak}</h3><p style="color:var(--mut);font-size:14px;margin-bottom:12px">Aufgaben, die du zuletzt falsch hattest.</p><button class="btn blue" id="pw">Schwache Stellen üben</button></div>`:`<div class="card"><h3>🎯 Keine schwachen Stellen</h3><p style="color:var(--mut);font-size:14px">Stark! Fehler, die du machst, landen hier zum gezielten Üben.</p></div>`;
+  h+=`<div class="card"><h3>📚 Gelernt</h3>`+COURSE.map((c,ci)=>{const d=c.lessons.filter(isDone).length;return`<div style="margin-bottom:10px;font-size:14px">Kapitel ${ci+1}: ${esc(c.title)}<div class="qbar" style="background:var(--line)"><i style="width:${d/c.lessons.length*100}%;background:${c.c}"></i><span>${d}/${c.lessons.length}</span></div></div>`;}).join('')+`<div style="color:var(--mut);font-size:13px">${pool.length} Aufgaben im Übungspool</div></div>`;
+ }
+ m.innerHTML=h+'</div>';
+ const go_=(w)=>{ac();regen();const tasks=practiceTasks(w);if(!tasks.length)return;startSession({mode:'practice',tasks,title:'Übung'});};
+ const a=$('#pp',m),b=$('#pw',m);if(a)a.onclick=()=>go_(false);if(b)b.onclick=()=>go_(true);
+}
+
+/* =====================================================================
+   RANGLISTE
+   ===================================================================== */
+function renderLeague(){
+ const m=$('#main'),t=TIERS[S.lg.tier],list=standings();
+ const end=new Date(weekStart());end.setDate(end.getDate()+7);const left=Math.max(0,Math.ceil((end-Date.now())/864e5));
+ let h=`<div class="pad"><div class="ph"><div class="tier" style="background:${t.c}">${t.ic}</div><div><h1>${t.n}</h1><p>Noch ${left} ${left===1?'Tag':'Tage'} · Top 3 steigen auf${S.lg.tier>0?', die letzten 3 ab':''}</p></div></div>`;
+ list.forEach((p,i)=>{
+  const zn=i<3&&S.lg.tier<TIERS.length-1?'<span class="zn" style="color:var(--g)">▲</span>':(i>=7&&S.lg.tier>0?'<span class="zn" style="color:var(--red)">▼</span>':'<span class="zn"></span>');
+  h+=`<div class="lrank ${p.me?'me':''}"><span class="rk">${i+1}</span><span class="av">${modi(p.skin,'n',42)}</span><span class="nm">${esc(p.n)}${p.me?' (Du)':''}</span><span class="xv">${p.xp} XP</span>${zn}</div>`;
+  if(i===2&&S.lg.tier<TIERS.length-1)h+=`<div class="zline up">Aufstieg</div>`;
+  if(i===6&&S.lg.tier>0)h+=`<div class="zline dn">Abstiegszone</div>`;
+ });
+ h+=`<div class="empty" style="font-size:13px">Die Rangliste zeigt fiktive Spieler. Sammle XP, um dich nach oben zu arbeiten. Am Wochenende wird abgerechnet (Montag 0 Uhr).</div></div>`;
+ m.innerHTML=h;
+}
+
+/* =====================================================================
+   PROFIL & EINSTELLUNGEN
+   ===================================================================== */
+function renderProfile(){
+ const m=$('#main');ensureDay();
+ const acc=S.stats.tot?Math.round(S.stats.ok/S.stats.tot*100):0;
+ const days=[];for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);days.push([['So','Mo','Di','Mi','Do','Fr','Sa'][d.getDay()],S.hist[dkey(d)]||0]);}
+ const mx=Math.max(S.goal,...days.map(d=>d[1]),10);
+ const bars=days.map((d,i)=>{const bh=Math.round(d[1]/mx*90),x=14+i*43;return`<rect x="${x}" y="${104-bh}" width="30" height="${Math.max(bh,3)}" rx="7" fill="${d[1]>=S.goal?'#58b83f':'#1cb0f6'}" opacity="${d[1]?1:.25}"/><text x="${x+15}" y="${98-bh}" font-size="10" text-anchor="middle" fill="currentColor" font-weight="800">${d[1]||''}</text><text x="${x+15}" y="124" font-size="11" text-anchor="middle" fill="var(--mut)" font-weight="800">${d[0]}</text>`;}).join('');
+ const gy=104-Math.round(S.goal/mx*90);
+ m.innerHTML=`<div class="pad"><div style="display:flex;justify-content:flex-end"><button class="btn ghost sm" id="pset">⚙️ Einstellungen</button></div>
+ <div class="pstart"><div class="avbig" id="pav">${modi(S.skin,'h',120)}</div><div class="pname" id="pnm">${esc(S.name)} ✏️</div><div class="pmeta">${TIERS[S.lg.tier].ic} ${TIERS[S.lg.tier].n} · Tippe auf Modi für einen neuen Skin</div></div>
+ <div class="sgrid"><div class="sbox"><span class="si">🔥</span><div><b>${S.streak}</b><span>Tage Streak</span></div></div><div class="sbox"><span class="si">⚡</span><div><b>${S.xp}</b><span>Gesamt-XP</span></div></div><div class="sbox"><span class="si">📘</span><div><b>${S.stats.les}</b><span>Lektionen</span></div></div><div class="sbox"><span class="si">🎯</span><div><b>${acc}%</b><span>Genauigkeit</span></div></div></div>
+ <div class="card"><h3>Letzte 7 Tage (XP)</h3><svg viewBox="0 0 320 132" width="100%" style="color:var(--ink)"><line x1="6" x2="314" y1="${gy}" y2="${gy}" stroke="#ffc800" stroke-width="2" stroke-dasharray="5 5"/><text x="314" y="${gy-4}" font-size="9" text-anchor="end" fill="#d29a00" font-weight="800">Ziel ${S.goal}</text>${bars}</svg></div>
+ <div class="card"><h3>Abzeichen ${Object.keys(S.ach).length}/${ACH.length}</h3><div class="badges">${ACH.map(a=>`<button class="bdg ${S.ach[a.id]?'on':''}" data-a="${a.id}"><div class="bi">${a.ic}</div>${a.n}</button>`).join('')}</div></div></div>`;
+ $('#pset').onclick=settingsSheet;$('#pav').onclick=skinSheet;$('#pnm').onclick=nameSheet;
+ $$('.bdg',m).forEach(b=>b.onclick=()=>{const a=ACH.find(x=>x.id===b.dataset.a);sfx('tap');toast(a.ic,a.n+(S.ach[a.id]?' ✔':' (gesperrt)'),a.d);});
+}
+function skinSheet(){
+ openSheet(`<h2>Skin wählen</h2><div class="sub">Wie soll dein Modi aussehen?</div><div class="skins">${SKINS.map((s,i)=>`<button class="skin ${S.skin===i?'on':''}" data-i="${i}">${modi(i,'h',64)}<br>${s.n}</button>`).join('')}</div>`,sh=>{$$('.skin',sh).forEach(b=>b.onclick=()=>{S.skin=+b.dataset.i;sfx('ok');save();closeSheets();go(TAB);});});
+}
+function nameSheet(){
+ openSheet(`<h2>Dein Name</h2><div class="sub">So erscheinst du in der Rangliste.</div><input class="ninput" id="nn" maxlength="16" value="${esc(S.name)}"><div class="gap"></div><button class="btn" id="ns">Speichern</button>`,sh=>{const i=$('#nn',sh);setTimeout(()=>i.focus(),100);const sv=()=>{S.name=i.value.trim()||'Spieler';save();closeSheets();go(TAB);};$('#ns',sh).onclick=sv;i.onkeydown=e=>{if(e.key==='Enter')sv();};});
+}
+function settingsSheet(){
+ openSheet(`<h2>Einstellungen</h2><div class="gap"></div>
+ <div class="setrow">Ton<button class="sw ${S.set.sound?'on':''}" data-s="sound" aria-label="Ton"></button></div>
+ <div class="setrow">Haptik (Vibration)<button class="sw ${S.set.haptic?'on':''}" data-s="haptic" aria-label="Haptik"></button></div>
+ <div class="setrow">Dark Mode<button class="sw ${document.documentElement.dataset.theme==='dark'?'on':''}" data-s="dark" aria-label="Dark Mode"></button></div>
+ <div style="padding:14px 0 6px;font-size:16px">Tagesziel</div>
+ <div class="seg">${[10,20,30].map(g=>`<button class="${S.goal===g?'on':''}" data-g="${g}">${g} XP</button>`).join('')}</div>
+ <div class="gap"></div><div class="gap"></div><button class="btn red" id="rs">Fortschritt zurücksetzen</button>
+ <p style="color:var(--mut);font-size:12px;margin-top:14px;text-align:center">ModLern · Alle Daten bleiben lokal in deinem Browser.</p>`,sh=>{
+  $$('.sw',sh).forEach(b=>b.onclick=()=>{const k=b.dataset.s;if(k==='dark'){const d=document.documentElement.dataset.theme==='dark';S.set.dark=!d;applyTheme();}else{S.set[k]=!S.set[k];if(k==='sound'&&S.set.sound)sfx('ok');if(k==='haptic')vib(40);}save();settingsSheet();});
+  $$('[data-g]',sh).forEach(b=>b.onclick=()=>{S.goal=+b.dataset.g;save();settingsSheet();go(TAB);});
+  $('#rs',sh).onclick=()=>confirmBox('Wirklich alles löschen?','Fortschritt, XP, Gems, Streak und Abzeichen werden unwiderruflich zurückgesetzt.','Ja, zurücksetzen','Abbrechen',()=>{const set=S.set;S=defaults();S.set=set;save();boot();},true);
+ });
+}
+
+/* =====================================================================
+   ONBOARDING
+   ===================================================================== */
+function onboarding(){
+ const ov=el('div','onb');LAYER().append(ov);let step=0;
+ const dots=()=>`<div class="dots">${[0,1,2,3].map(i=>`<i class="${i<=step?'on':''}"></i>`).join('')}</div>`;
+ const draw=()=>{
+  if(step===0)ov.innerHTML=`${dots()}<div class="mid"><div class="bubble">Hi! Ich bin <b>Modi</b>.<br>Ich zeige dir, wie du <b>Minecraft-Mods</b> mit Fabric programmierst – Schritt für Schritt!</div>${modi(S.skin,'h',150)}<h1>Willkommen bei ModLern</h1><p>Du kennst schon Java aus der Plugin-Entwicklung. Hier lernst du, wie alles zusammenhängt, damit du dein Wissen auf neue Projekte übertragen kannst.</p></div><button class="btn" id="n">Los geht’s</button>`;
+  if(step===1)ov.innerHTML=`${dots()}<div class="mid"><h1>Wie heißt du?</h1>${modi(S.skin,'n',110)}<input class="ninput" id="nn" maxlength="16" placeholder="Dein Name" value="${S.name==='Spieler'?'':esc(S.name)}"></div><button class="btn" id="n">Weiter</button>`;
+  if(step===2)ov.innerHTML=`${dots()}<div class="mid" style="justify-content:flex-start;padding-top:20px;align-items:stretch"><div style="text-align:center">${modi(S.skin,'n',90)}<h1>Wähle dein Tagesziel</h1><p style="margin-bottom:14px">Wie viel möchtest du täglich lernen?</p></div>${[[10,'Locker','ca. 2–3 Minuten am Tag'],[20,'Normal','ca. 5 Minuten am Tag'],[30,'Intensiv','ca. 10 Minuten am Tag']].map(([g,n,d])=>`<button class="gopt ${S.goal===g?'sel':''}" data-g="${g}"><span style="font-size:26px">${g===10?'🌱':g===20?'⛏️':'🔥'}</span><span>${n}<small>${d}</small></span><span class="gx">${g} XP</span></button>`).join('')}</div><button class="btn" id="n">Weiter</button>`;
+  if(step===3)ov.innerHTML=`${dots()}<div class="mid"><h1>Kennst du dich schon aus?</h1>${modi(S.skin,'n',120)}<p>Mach den kurzen Einstiegstest (5 Fragen). Bei 4 richtigen Antworten überspringst du Kapitel 1.</p></div><button class="btn blue" id="t">Einstiegstest starten</button><div class="gap"></div><button class="btn ghost" id="n">Test überspringen</button>`;
+  const n=$('#n',ov);
+  if(step===2)$$('.gopt',ov).forEach(b=>b.onclick=()=>{S.goal=+b.dataset.g;sfx('tap');$$('.gopt',ov).forEach(x=>x.classList.toggle('sel',x===b));});
+  if(n)n.onclick=()=>{ac();sfx('tap');if(step===1)S.name=$('#nn',ov).value.trim()||'Spieler';if(step===3){S.onboarded=true;save();ov.remove();go('home');return;}step++;save();draw();};
+  const t=$('#t',ov);
+  if(t)t.onclick=()=>{S.onboarded=true;save();ov.remove();const ids=['c1l1#0','c1l2#1','c1l3#0','c2l1#1','c3l1#0'];startSession({mode:'placement',tasks:ids.map(i=>TBYID[i]),title:'Einstiegstest'});};
+ };
+ draw();
+}
+
+/* =====================================================================
+   START
+   ===================================================================== */
+function afterLoad(){
+ if(S.lg.pend){const p=S.lg.pend;S.lg.pend=null;save();
+  const msg=p.to>p.from?`Aufstieg in die ${TIERS[p.to].n}! 🎉`:p.to<p.from?`Abstieg in die ${TIERS[p.to].n}.`:`Du bleibst in der ${TIERS[p.to].n}.`;
+  const a=checkAch();
+  modal(`<div style="font-size:54px">${TIERS[p.to].ic}</div><h2>Wochenabschluss</h2><p>Platz <b>${p.rank}</b> mit ${p.xp} XP.<br>${msg}</p><div class="row"><button class="btn" data-no>Weiter</button></div>`,(m,close)=>{$('[data-no]',m).onclick=()=>{close();a.forEach(x=>toast(x.ic,'Neues Abzeichen: '+x.n,x.d));};});
+ }
+}
+function boot(){
+ $$('#layer>*,#conf').forEach(e=>e.remove());SES=null;
+ applyTheme();regen();ensureDay();streakCheck();weekCheck();save();
+ buildTop();buildNav();updTop();
+ if(!S.onboarded){go('home');onboarding();}else{go('home');afterLoad();}
+}
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'){const s=$('.scrim:not(.hi)');if(s)s.click();return;}
+ if(e.key==='Enter'&&SES){if(e.target&&e.target.tagName==='BUTTON'&&e.target.id!=='fbn'&&e.target.id!=='lchk')return;const f=$('#fb.show #fbn');if(f){e.preventDefault();f.click();return;}const c=$('#lchk');if(c&&!c.disabled&&!$('.modal')){e.preventDefault();c.click();}}
+});
+document.addEventListener('pointerdown',()=>{ac();},{once:true});
+setInterval(()=>{if(regen()){save();}updTop();if(SES)updLH();},1000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){const d=S.lastDay;regen();ensureDay();streakCheck();weekCheck();save();updTop();}});
+boot();
+</script>
+</body>
+</html>
